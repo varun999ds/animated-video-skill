@@ -11,7 +11,7 @@
   "Build it?"). Ved's model: `..\brand\character\` (`ved.js` + `head.js`; `bash render.sh` redraws the sheet). Voice samples and `make_voice.py`: `..\brand\voice\` (top picks narrator-1, ved-1; not yet approved by ear).
 
 ## Videos made (exported to `..\output\`)
-A log: on 2026-12-25 renders with the previous branding were removed; only the 2-5 Dec ones remain in `..\output\`.
+A log only: all exports were removed on 2026-12-25 (sent to the Recycle Bin).
 | date | slug |
 |---|---|
 | 17 Nov 2026 | channel-intro (channel intro) |
