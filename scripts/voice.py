@@ -61,6 +61,12 @@ def silences(x, thr=0.012, min_len=0.06):
     return out
 
 
+def loop_on(P, S):
+    """seamless loop: on by default for projects whose src/main.js supports it ("loop": false turns it off)"""
+    m = P / 'src/main.js'
+    return bool(S.get('loop', True)) and m.exists() and 'LOOP_X' in m.read_text(encoding='utf-8', errors='ignore')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('project', nargs='?'); ap.add_argument('--list', action='store_true'); ap.add_argument('--download', action='store_true')
@@ -76,6 +82,9 @@ def main():
     P = Path(a.project); S = json.loads((P / 'script.json').read_text())
     voice = a.voice or S.get('voice', 'am_michael'); speed = a.speed or S.get('speed', 1.0)
     k = Kokoro(str(KDIR / 'kokoro-v1.0.onnx'), str(KDIR / 'voices-v1.0.bin'))
+    loop = loop_on(P, S)
+    if loop and re.search(r"[.?!]\W*$", S["lines"][-1]["text"].strip()):
+        print('LOOP WARNING: the last line ends a sentence. Rewrite it so it runs straight into line 0 (references/LOOPING.md).')
     lang = 'en-gb' if voice.startswith('b') else 'en-us'
     say = lambda text: trim(np.asarray(k.create(text, voice=voice, speed=speed, lang=lang)[0], dtype=np.float64))
     # group the lines into whole sentences (a line ending in . ? ! closes one; "break": true forces a close)
@@ -83,7 +92,7 @@ def main():
     for i, ln in enumerate(S['lines']):
         cur.append(i)
         if re.search(r'[.?!]["\')]*$', ln['text'].strip()) or ln.get('break') or i == len(S['lines']) - 1: groups.append(cur); cur = []
-    out = [np.zeros(int(S.get('lead', 0.4) * SR))]; t = len(out[0]) / SR; lines = [None] * len(S['lines'])
+    out = [np.zeros(int(0.05 if loop else S.get('lead', 0.4) * SR))]; t = len(out[0]) / SR; lines = [None] * len(S['lines'])
     for g in groups:
         x = say(' '.join(S['lines'][i]['text'] for i in g))
         cuts = [0.0]
@@ -99,9 +108,11 @@ def main():
             a = 0.0 if j == 0 else cuts[j][1]; b = n if j == len(g) - 1 else cuts[j + 1][0]
             lines[i] = {'i': i, 'text': S['lines'][i]['text'], 'start': round(t + a, 3), 'end': round(t + b, 3)}
             print(f'{i:2d} {lines[i]["start"]:6.2f}-{lines[i]["end"]:6.2f}  {S["lines"][i]["text"]}', flush=True)
-        gap = np.zeros(int(float(S['lines'][g[-1]].get('gap', S.get('gap', 0.3))) * SR))
+        pause = float(S['lines'][g[-1]].get('gap', S.get('gap', 0.3)))
+        if loop and g is groups[-1]: pause = float(S.get('loop_gap', 0.12))          # one breath, then line 0 again
+        gap = np.zeros(int(pause * SR))
         out += [x, gap]; t += (len(x) + len(gap)) / SR
-    outro = np.zeros(int(float(S.get('outro', 0.9)) * SR)); out.append(outro)
+    outro = np.zeros(int((0.0 if loop else float(S.get('outro', 0.9))) * SR)); out.append(outro)
     y = np.concatenate(out); y = y / (np.abs(y).max() + 1e-9) * 0.9
     (P / 'data').mkdir(exist_ok=True)
     wavfile.write(P / 'data/narration.wav', SR, (y * 32767).astype(np.int16))

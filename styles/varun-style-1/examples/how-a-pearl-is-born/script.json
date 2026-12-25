@@ -1,0 +1,28 @@
+{
+  "title": "How a Pearl Is Born",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "pulse",
+  "sources": [
+    "GIA (Gemological Institute of America), 'Pearl Description' and 'How Pearls Are Formed': a pearl forms when an irritant gets inside a mollusk and the animal secretes nacre around it, layer upon layer",
+    "Smithsonian Ocean, 'Pearls': natural pearls form around an irritant such as a parasite or a bit of shell; cultured pearls start when a person places a small bead and a piece of mantle tissue inside the mollusk",
+    "American Museum of Natural History, 'Pearls': nacre (mother-of-pearl) is built in thin concentric layers, which gives pearls their glow"
+  ],
+  "lines": [
+    { "text": "A pearl is what happens when an oyster has a really bad day.", "caps": "A PEARL | IS WHAT HAPPENS | WHEN AN OYSTER | HAS A | REALLY BAD DAY." },
+    { "text": "It all starts with one tiny intruder, like a grain of sand," },
+    { "text": "that slips inside the shell." },
+    { "text": "The oyster usually can't get rid of it," },
+    { "text": "so it does something incredible." },
+    { "text": "It wraps the intruder in a shiny coat called nacre," },
+    { "text": "layer after layer, year after year," },
+    { "text": "until that annoying speck becomes a glowing pearl." },
+    { "text": "Today, most pearls are farmed," },
+    { "text": "where people plant the speck on purpose," },
+    { "text": "but the oyster still does every bit of the work." },
+    { "text": "Which means every pearl is a scar that turned into treasure.", "gap": 0.3 }
+  ]
+}

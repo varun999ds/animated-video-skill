@@ -17,7 +17,9 @@ a = ap.parse_args()
 P = Path(a.project)
 S = json.loads((P / 'script.json').read_text())
 speed = S.get('speed', 1.0)
-t = float(S.get('lead', 0.4))
+_m = P / 'src/main.js'
+loop = bool(S.get('loop', True)) and _m.exists() and 'LOOP_X' in _m.read_text(encoding='utf-8', errors='ignore')
+t = 0.05 if loop else float(S.get('lead', 0.4))
 lines, words = [], []
 for i, ln in enumerate(S['lines']):
     toks = ln['text'].split()
@@ -33,8 +35,8 @@ for i, ln in enumerate(S['lines']):
         elif re.search(r'[.?!]$', w) and w is not toks[-1]: t += 0.32
     lines.append({'i': i, 'text': ln['text'], 'start': round(start, 3), 'end': round(t, 3)})
     t += float(ln.get('gap', S.get('gap', 0.32)))
-dur = lines[-1]['end'] + float(S.get('outro', 0.9))
+dur = lines[-1]['end'] + (float(S.get('loop_gap', 0.12)) if loop else float(S.get('outro', 0.9)))
 (P / 'data').mkdir(exist_ok=True)
 (P / 'data/lines.json').write_text(json.dumps({'duration': round(dur, 3), 'estimated': True, 'lines': lines}, indent=1))
 (P / 'data/words.json').write_text(json.dumps(words, indent=1))
-print(f'estimated timing: {len(lines)} lines, {len(words)} words, {dur:.2f} s → data/lines.json, data/words.json')
+print(f'estimated timing: {len(lines)} lines, {len(words)} words, {dur:.2f} s -> data/lines.json, data/words.json')

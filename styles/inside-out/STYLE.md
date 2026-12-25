@@ -1,8 +1,14 @@
 # Inside Out: flat 2D "What happens if…?" shorts, 9:16
 
+> **Music is automatic** (owner rule 2026-11-29): every video gets the track that fits its TYPE, chosen by `scripts/pick_music.py` (every `mix.py` runs it). Keep `"music": "auto"`, set `"video_type"` in script.json to the right one (`mystery horror survival space history tech money mind body nature travel gaming speed comedy inspiring science`; without it the type is guessed from the words), and on the plan screen name the type and the pick + 2 alternates (`scripts/py scripts/pick_music.py <project> --fresh`). A track id, a file, a built-in bed, `"score"` or `"none"` only when the owner asks. This replaces older music notes in this file.
+
 Curious, slightly shocking, satisfying. A simple flat hero, x-ray cutaways into the body, organs and props as clean
 vector shapes, bold 1-3 word captions with one yellow word, and a cut every 1-3 seconds with the camera always moving.
 Example to study and copy: `example/` = **WHAT IF YOU SWALLOW GUM?** (30 s, 11 shots). Style sheet: `style-sheet.png`.
+
+> **Length and ending (every new video, owner rule 2026-12-01):** `references/ENGAGEMENT.md` wins over lengths and endings written below: 30-45 s and never above 45 s, told as a story with an example and shocking facts (`references/STORY.md`), first reveal by 8 s, one question to the viewer, then a bridge that flows into line 0 (no stock "Now ask yourself:").
+
+> **Detail and punch (every new video, owner rule 2026-12-02):** `references/DETAIL.md` applies to this style: complete subjects (five-finger hands, eyes with lids, ears, feet), crisp contrasty frames with real blacks and distinct colours (no haze), a detailed hero, a dressed world, background life and one rewarding detail per shot; `qa.py` runs `scripts/detail_check.py`.
 
 ## 1. The look (rules from the sheet: do not break them)
 - **Flat shapes only.** No gradients, textures or realistic lighting. Depth comes from flat darker/lighter tones of the
@@ -33,7 +39,7 @@ Example to study and copy: `example/` = **WHAT IF YOU SWALLOW GUM?** (30 s, 11 s
 `script.json` line: `{ "text": "Stuck for seven years? Total myth.", "caps": "STUCK 7 *YEARS? | TOTAL *MYTH" }`
 - `|` splits the line into caption chunks; `*` marks the ONE yellow word of each chunk. 1-3 words per chunk.
 - A chunk appears when its first word is spoken (matched by spelling, else by word count), pops in (0.2 s overshoot), and
-  stays until the next chunk. Inter Black 150 px, white, ink outline 30 px + drop, centred at y 1400 (`CAP` in captions.js).
+  stays until the next chunk. Inter Black 132 px, white, ink outline + drop, centred at y 1295, at most 860 px wide, so the bottom-right watermark stays clear (`CAP` in captions.js).
 - Caps may differ from the spoken words ("7" for "seven") but should start with the same word as the spoken chunk.
 - Without `caps`, lines are auto-chunked (2-3 words, longest word yellow): fine for drafts, write caps for the final.
 
@@ -82,7 +88,7 @@ add({ id: 'S06', at: st, cam: [540, 800], zoom: 0.06, note: 'calendar drops, red
 cue(st, 'whoosh'); cue(st + 0.4, 'thud'); cue(st + slam + 0.1, 'slam');
 ```
 `cam` = the point the camera pushes toward; `zoom` = how much it pushes over the shot (0.06 default, 0.3 = strong).
-Keep the hero and key objects between y 250 and 1250 so the caption (y 1250-1550) never covers them.
+Keep key objects and labels between y 250 and 1150 so the caption (y 1150-1450) never covers them.
 
 **Sound cues** `cue(t, type, { gain, dur })`: `whoosh` (every cut) · `slide` (dur, something travelling) · `pop` (a label
 appears) · `plop` (lands in liquid) · `gulp` · `boing` (bounce, comedic beat) · `bubbles` (dur) · `sizzle` (dur, acid) ·
@@ -94,4 +100,7 @@ soft) · `zip` (fast exit) · `alarm` (dur, low danger pulse). All soft and roun
 - A prop floating where it will be, before the hand gets there → use `holding`, which follows the hand.
 - A moving object crossing a label or counter (the gum zipping through "DAY 3") → give moving things their own lane.
 - A caption landing a word early → put `caps` chunk boundaries on real spoken words; check `capture.mjs check` output.
-- Things hidden under the caption → keep key action above y 1250.
+- Things hidden under the caption → keep key action above y 1150.
+
+## Standards (all styles)
+Platform file, safe zones, far camera, watermark, 5 thumbnails (`references/THUMBNAILS.md`) and the music rules are in `references/UNIVERSAL_STANDARDS.md` (rules A1-A7 apply to this style automatically through the shared scripts; this style still uses the legacy procedural music beds).

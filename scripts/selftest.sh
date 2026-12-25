@@ -4,8 +4,9 @@
 #   bash selftest.sh              all styles
 #   bash selftest.sh --no-voice   skip Kokoro/Whisper (estimated timing), e.g. before setup.sh has finished
 set -u
-SKILL="$(cd "$(dirname "$0")/.." && pwd)"; PY="$SKILL/scripts/py"
-T="$HOME/animated-video-skill/_selftest"; rm -rf "$T"; mkdir -p "$T"; LOG="$T/selftest.log"; : > "$LOG"
+SKILL="$(cd "$(dirname "$0")/.." && pwd)"; source "$SKILL/scripts/winpath.sh"; PY="$SKILL/scripts/py"
+source "$SKILL/scripts/projects.sh"
+T="$PROJECTS/_selftest"; deny_old "$T"; rm -rf "$T"; mkdir -p "$T"; LOG="$T/selftest.log"; : > "$LOG"
 VOICE=1; [ "${1:-}" = "--no-voice" ] && VOICE=0
 fail=0; note() { printf '%-22s %s\n' "$1" "$2"; }
 for d in "$SKILL"/styles/*/; do

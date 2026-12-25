@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css><style>
+.bg{background-image:url(bgA.jpg)}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse 85% 34% at 50% 50%,rgba(10,0,50,.55) 0,rgba(10,0,50,.38) 60%,rgba(10,0,50,0) 100%)}
+.burst{position:absolute;right:6px;top:1030px;width:150px;height:150px;border-radius:50%;background:#E8176B;border:9px solid #fff;box-shadow:0 10px 0 #1A0850;color:#fff;font:900 96px/136px 'Arial Black';text-align:center;transform:rotate(12deg)}
+</style><div class=bg></div><div class=shade></div>
+<div class=hook>
+ <div class=ln style="font-size:112px"><span class=o>You've seen</span><span class="f w">You've seen</span></div>
+ <div class=ln style="font-size:176px"><span class=o>RAINBOWS</span><span class="f rb">RAINBOWS</span></div>
+ <div class=ln style="font-size:176px"><span class=o>WRONG</span><span class="f y">WRONG</span></div>
+</div>
+<div class=burst>?!</div>
+<div class=pill style="top:1262px">THEY'RE FULL CIRCLES ▶</div>
+<img class=logo src=logo.png style="top:330px">
+<script>document.querySelectorAll('.hook .ln').forEach(l=>{const f=parseFloat(l.style.fontSize);let s=f;while(l.offsetWidth>1000&&s>60){s-=4;l.style.fontSize=s+'px'}});</script>

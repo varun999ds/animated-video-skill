@@ -13,12 +13,47 @@ function sculpt(key, f, bounds, step, color) { const k = key; if (!cache.has(k))
 
 export const SKIN_MAT = () => new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.55, sheen: 0.35, sheenRoughness: 0.7, sheenColor: new THREE.Color('#ffd6c2') });
 
+/** a five-finger hand hanging from the wrist, palm toward the body: palm, four fingers (two bones each, knuckles, nails), a two-bone thumb.
+ *  hand.userData.curl(0 open … 1 fist). side s: -1 left, +1 right (the palm faces -s). Parts join owner.parts so x-ray swaps them. */
+function makeHand(owner, s, skin, k) {
+  const g = new THREE.Group(), sk = new THREE.Color(skin);
+  const skinM = new THREE.MeshPhysicalMaterial({ color: sk, roughness: 0.5, sheen: 0.4, sheenRoughness: 0.6, sheenColor: new THREE.Color('#ffd6c2') });
+  const knuM = new THREE.MeshPhysicalMaterial({ color: sk.clone().multiplyScalar(0.93), roughness: 0.55 });
+  const nailM = new THREE.MeshPhysicalMaterial({ color: sk.clone().lerp(new THREE.Color('#FFE9E0'), 0.6), roughness: 0.22, clearcoat: 0.9 });
+  const put = (parent, geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; m.userData.mat = mat; parent.add(m); owner.parts.push(m); return m; };
+  const bone = (parent, r, len, mat) => put(parent, new THREE.CapsuleGeometry(r, Math.max(0.001, len - 2 * r), 4, 10), mat, 0, -len / 2, 0);
+  const palm = put(g, new THREE.SphereGeometry(1, 20, 14), skinM, 0, -0.047, 0.004); palm.scale.set(0.019, 0.05, 0.04);            // flat slab, thin from palm to back of hand
+  put(g, new THREE.SphereGeometry(1, 12, 10), skinM, -s * 0.011, -0.034, 0.03).scale.set(0.014, 0.026, 0.018);                      // thumb pad
+  const fingers = [];
+  [[-0.0275, 0.037, 0.0078], [-0.0095, 0.047, 0.0086], [0.0095, 0.05, 0.0088], [0.0275, 0.046, 0.0084]].forEach(([z, L, r]) => {
+    const f = new THREE.Group(); f.position.set(0, -0.092, z); g.add(f);
+    bone(f, r, L * 0.52, skinM); put(f, new THREE.SphereGeometry(r * 1.04, 10, 8), knuM, 0, 0, 0);
+    const m = new THREE.Group(); m.position.y = -L * 0.5; f.add(m);
+    bone(m, r * 0.9, L * 0.5, skinM); put(m, new THREE.SphereGeometry(r * 0.94, 10, 8), knuM, 0, 0, 0);
+    const tip = new THREE.Group(); tip.position.y = -L * 0.48; m.add(tip);
+    put(tip, new THREE.SphereGeometry(r * 0.88, 10, 8), skinM, 0, -L * 0.02, 0);
+    const nail = put(tip, new THREE.SphereGeometry(1, 10, 8), nailM, s * r * 0.78, -L * 0.1, 0); nail.scale.set(0.0028, 0.0105, 0.0072);
+    fingers.push({ f, m, tip, z });
+  });
+  const th = new THREE.Group(); th.position.set(-s * 0.012, -0.036, 0.03); g.add(th);
+  bone(th, 0.0098, 0.04, skinM); put(th, new THREE.SphereGeometry(0.0102, 10, 8), knuM, 0, 0, 0);
+  const tk = new THREE.Group(); tk.position.y = -0.04; th.add(tk); bone(tk, 0.0088, 0.034, skinM);
+  put(tk, new THREE.SphereGeometry(0.0086, 10, 8), skinM, 0, -0.034, 0); put(tk, new THREE.SphereGeometry(1, 10, 8), nailM, s * 0.0072, -0.029, 0.002).scale.set(0.0028, 0.0105, 0.0072);
+  g.userData.curl = (v) => {
+    const c = Math.max(0, Math.min(1, v)), inward = -s;
+    fingers.forEach(({ f, m, tip }, i) => { const own = 1 - 0.06 * i; f.rotation.z = inward * (0.16 + c * 1.25 * own); m.rotation.z = inward * (0.12 + c * 1.45 * own); tip.rotation.z = inward * (0.05 + c * 0.9 * own); f.rotation.x = (i - 1.5) * 0.045 * (1 - c); });
+    th.rotation.set(-0.6 + c * 0.2, 0, inward * (0.28 + c * 0.5)); tk.rotation.z = inward * (0.1 + c * 0.7);
+  };
+  g.userData.curl(0.22); owner.hands[k] = g; return g;
+}
+
 export class Human {
   constructor(o = {}) {
     const c = { skin: '#E3A988', shirt: '#3E7CC9', pants: '#2B3550', shoes: '#F2F2F2', hair: '#3A2618', iris: '#4A3426', ...o };
     this.o = c; const face = c.face !== false, K = JSON.stringify(c);
     const S = rgb(c.skin), SH = rgb(c.shirt), PA = rgb(c.pants), SO = rgb(c.shoes);
     this.mat = SKIN_MAT(); this.parts = [];
+    this.hands = {};
     const add = (parent, geo, pos = [0, 0, 0]) => { const m = new THREE.Mesh(geo, this.mat); m.castShadow = true; m.receiveShadow = true; m.position.set(...pos); parent.add(m); this.parts.push(m); return m; };
     const G = (parent, pos) => { const g = new THREE.Group(); g.position.set(...pos); parent.add(g); return g; };
 
@@ -82,15 +117,11 @@ export class Human {
       add(sh, sculpt('uarm' + K, (p) => smin(capsule(p, [0, 0, 0], [0, -0.27, 0], 0.048, 0.04), capsule(p, [0, 0.0, 0], [0, -0.13, 0], 0.062, 0.056), 0.02),
         [[-0.08, -0.33, -0.08], [0.08, 0.07, 0.08]], 0.005, (p) => mixc(S, SH, sstep(-0.142, -0.128, p[1]))));
       const el = G(sh, [0, -0.27, 0]);
-      add(el, sculpt('farm' + s + c.skin, (p) => {
-        let d = capsule(p, [0, 0, 0], [0, -0.23, 0.005], 0.039, 0.031);
-        d = smin(d, ellipsoid(p, [0, -0.29, 0.008], [0.041, 0.055, 0.021]), 0.03);
-        d = smin(d, capsule(p, [0, -0.31, 0.008], [0, -0.365, 0.018], 0.022, 0.017), 0.02);
-        for (const fx of [-0.011, 0.011]) d = ssub(d, capsule(p, [fx, -0.335, 0.035], [fx, -0.4, 0.04], 0.0025), 0.003);
-        d = smin(d, capsule(p, [-s * 0.028, -0.26, 0.018], [-s * 0.04, -0.31, 0.036], 0.012, 0.01), 0.012);
-        return d;
-      }, [[-0.08, -0.41, -0.06], [0.08, 0.06, 0.08]], 0.005, () => S));
-      this.arm[k] = { sh, el };
+      add(el, sculpt('farm2' + s + c.skin, (p) => capsule(p, [0, 0, 0], [0, -0.285, 0.006], 0.039, 0.026),
+        [[-0.08, -0.33, -0.06], [0.08, 0.06, 0.08]], 0.005, () => S));
+      const hand = makeHand(this, s, c.skin, k);
+      hand.position.set(0, -0.285, 0.006); el.add(hand);
+      this.arm[k] = { sh, el, hand };
     }
     // legs
     this.leg = {};
@@ -115,6 +146,7 @@ export class Human {
     r3(this.arm.R.sh, [-(q.shR?.[0] ?? 0), q.shR?.[1] ?? 0, q.shR?.[2] ?? 6]); this.arm.R.el.rotation.set(-D(q.elR ?? 10), 0, 0);
     r3(this.leg.L.hip, [-(q.hipL?.[0] ?? 0), q.hipL?.[1] ?? 0, -(q.hipL?.[2] ?? 2)]); this.leg.L.kn.rotation.set(D(q.knL ?? 2), 0, 0);
     r3(this.leg.R.hip, [-(q.hipR?.[0] ?? 0), q.hipR?.[1] ?? 0, q.hipR?.[2] ?? 2]); this.leg.R.kn.rotation.set(D(q.knR ?? 2), 0, 0);
+    this.arm.L.hand.userData.curl(q.handL ?? 0.22); this.arm.R.hand.userData.curl(q.handR ?? 0.22);   // 0 open hand … 1 fist
     if (this.lids) this.lids.forEach((l) => (l.rotation.x = 0.12 + (q.lid ?? 0) * 1.25));   // lid: -0.4 wide open … 0 normal … 1 closed
     if (q.look && this.eyes) this.eyes.forEach((e) => e.rotation.set(D(q.look[1] || 0), D(q.look[0] || 0), 0));
     this.group.updateMatrixWorld(true);
@@ -122,7 +154,7 @@ export class Human {
   /** walking pose at phase ph (radians) */
   walk(ph, amt = 1) { const s = Math.sin(ph) * amt; this.pose({ hipL: [s * 26, 0, 2], hipR: [-s * 26, 0, 2], knL: Math.max(0, -Math.sin(ph + 0.6)) * 40 * amt + 4, knR: Math.max(0, Math.sin(ph + 0.6)) * 40 * amt + 4, shL: [-s * 20, 0, 6], shR: [s * 20, 0, 6], elL: 18, elR: 18, spine: [3, s * 4, 0] }); this.hips.position.y = 0.93 - Math.abs(Math.cos(ph)) * 0.012 * amt; }
   /** swap the body (not the head) to another material, e.g. x-ray glass; null restores */
-  setBodyMaterial(m) { this.parts.forEach((p) => { if (p.parent !== this.head) p.material = m || this.mat; p.castShadow = !m; }); }
+  setBodyMaterial(m) { this.parts.forEach((p) => { if (p.parent !== this.head) p.material = m || p.userData.mat || this.mat; p.castShadow = !m; }); }
   /** every part to one material (Night File silhouettes) */
   setAllMaterial(m) { this.parts.forEach((p) => (p.material = m)); }
 }

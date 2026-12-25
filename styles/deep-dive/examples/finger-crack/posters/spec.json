@@ -1,0 +1,61 @@
+{
+ "out": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/finger-crack/renders/posters",
+ "logo": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/finger-crack/brand/the-yoda-labs-logo-square.png",
+ "stills": {
+  "macro": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/finger-posters/review/p/t2.00.jpg",
+  "hand": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/finger-posters/review/p/t7.00.jpg",
+  "man": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/finger-posters/review/p/t12.00.jpg"
+ },
+ "items": [
+  {
+   "tpl": "breaking",
+   "still": "man",
+   "zoom": 1.25,
+   "fx": 0.62,
+   "fy": 0.3,
+   "ay": 0.28,
+   "label": "BODY SCIENCE",
+   "headline": "WHY DO FINGERS<br>CRACK?",
+   "sub": "IT IS NOT A BONE"
+  },
+  {
+   "tpl": "stat",
+   "still": "macro",
+   "zoom": 1.2,
+   "fy": 0.55,
+   "ay": 0.4,
+   "num": "0.31s",
+   "unit": "THE POP",
+   "vs": "UNDER 0.31 SECONDS"
+  },
+  {
+   "tpl": "question",
+   "still": "macro",
+   "zoom": 1.2,
+   "fy": 0.55,
+   "ay": 0.4,
+   "q": "?",
+   "big": "WHAT IS<br>THAT POP?",
+   "sub": "A TINY BUBBLE"
+  },
+  {
+   "tpl": "warning",
+   "still": "hand",
+   "zoom": 1.2,
+   "fy": 0.4,
+   "ay": 0.4,
+   "big": "NOT A BONE!",
+   "sub": "IT IS A BUBBLE"
+  },
+  {
+   "tpl": "cinema",
+   "still": "hand",
+   "zoom": 1.2,
+   "fy": 0.4,
+   "ay": 0.35,
+   "pre": "BODY SCIENCE",
+   "title": "WHY FINGERS CRACK",
+   "tagline": "20 MINUTES TO CRACK AGAIN"
+  }
+ ]
+}

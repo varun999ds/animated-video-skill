@@ -1,0 +1,33 @@
+{
+  "title": "Why The Sky Is Blue",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "electro-pop-sparkle",
+  "sources": [
+    "NASA Space Place / NASA Science, 'Why is the sky blue?': sunlight is all colors mixed; gas molecules scatter short blue wavelengths far more than long red ones (Rayleigh scattering)",
+    "NOAA National Weather Service JetStream, 'Why is the sky blue?': scattering strength goes as 1/wavelength^4, so blue (about 450 nm) is scattered roughly 6 times more than red (about 700 nm)",
+    "UCAR / Met Office: violet is scattered even more, but the sun emits less violet, the upper atmosphere absorbs some, and human eyes are less sensitive to it, so the sky looks blue",
+    "NASA: at sunrise and sunset light crosses much more air, so most blue is scattered out of the beam and reds and oranges remain"
+  ],
+  "lines": [
+    { "text": "The sky isn't blue because of the ocean. It's something stranger.", "caps": "THE SKY ISN'T BLUE | BECAUSE OF THE OCEAN | IT'S SOMETHING | STRANGER" },
+    { "text": "Sunlight looks white, but it's every color mixed together.", "caps": "SUNLIGHT LOOKS WHITE | BUT IT'S EVERY | COLOR MIXED | TOGETHER" },
+    { "text": "On the way down, it slams into billions of tiny air molecules.", "caps": "ON THE WAY DOWN | IT SLAMS INTO BILLIONS | OF TINY AIR | MOLECULES" },
+    { "text": "Red, with its long lazy waves, slips straight through.", "caps": "RED, WITH LONG | LAZY WAVES | SLIPS STRAIGHT | THROUGH" },
+    { "text": "But blue, with short choppy waves, gets bounced everywhere.", "caps": "BUT BLUE, WITH SHORT | CHOPPY WAVES | GETS BOUNCED | EVERYWHERE" },
+    { "text": "It scatters about six times more than red.", "caps": "IT SCATTERS ABOUT | SIX TIMES | MORE THAN RED" },
+    { "text": "So wherever you look, scattered blue light is flying into your eyes.", "caps": "WHEREVER YOU LOOK | BLUE LIGHT IS FLYING | INTO YOUR EYES" },
+    { "text": "Violet scatters even more, but the sun gives off less of it, and our eyes barely see it.", "caps": "VIOLET SCATTERS MORE | BUT THE SUN GIVES | LESS OF IT | AND EYES BARELY SEE IT" },
+    { "text": "At sunset, light crosses far more air, so the blue gets scattered away.", "caps": "AT SUNSET | LIGHT CROSSES | FAR MORE AIR | BLUE GETS SCATTERED AWAY" },
+    { "text": "Only the reds and oranges are left to reach your eyes.", "caps": "ONLY THE REDS | AND ORANGES | REACH YOUR EYES" },
+    { "text": "Same trick, different distance. Blue sky, red sunset.", "caps": "SAME TRICK | DIFFERENT DISTANCE | BLUE SKY | RED SUNSET", "gap": 0.3 }
+  ],
+  "thumb": {
+    "hooks": ["THE SKY ISN'T|REALLY BLUE", "BLUE GETS|BOUNCED?"],
+    "badge": "THE SCIENCE ▶",
+    "frames": [8.6, 20.3]
+  }
+}

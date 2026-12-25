@@ -1,0 +1,7 @@
+TITLE: third-party assets
+- Font: Jost, The Jost Project Authors, SIL Open Font License 1.1 (fonts/Jost-OFL.txt), from github.com/google/fonts/tree/main/ofl/jost
+- Narration: Kokoro-82M (kokoro-onnx), voice af_heart, Apache License 2.0
+- Music and sound effects: synthesized by mix.py, unless the build printed another "sound effects:" source (then list it and its recordings here: data/sfx_real_report.md)
+- Pictures: drawn by film.js. No downloaded or generated images.
+- Style grammar and render tools: Lemo-Opuscar library (see the skill's library/LICENSE)
+Facts: see "sources" in script.json

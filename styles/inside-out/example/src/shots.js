@@ -102,14 +102,14 @@ export function buildShots() {
   // ── 6 · seven years? total myth (X slams on "myth") ─────────────────────
   {
     const st = cut(5), slam = Wd('myth', 5) - st - 0.05;
-    add({ id: 'S06', at: st, cam: [540, 800], note: 'calendar 7 YEARS drops, red X slams on "myth"',
+    add({ id: 'S06', at: st, cam: [540, 730], note: 'calendar 7 YEARS drops, red X slams on "myth"',
       draw(lt) {
         ctx.fillStyle = C.bg; ctx.fillRect(-300, -300, W + 600, H + 600);
         const shake = lt > slam ? Math.sin(lt * 90) * 18 * Math.max(0, 1 - (lt - slam) * 4) : 0;
         ctx.save(); ctx.translate(shake, 0);
         const drop = eob(seg(lt, 0, 0.45));
-        K.calendar(540, lerp(-400, 780, drop), 1, '7', 'YEARS', lerp(-0.25, -0.04, drop));
-        if (lt > slam) { const p = seg(lt, slam, slam + 0.2); K.redX(540, 780, lerp(1.9, 1, eo(p)), clamp(p * 3)); }
+        K.calendar(540, lerp(-400, 710, drop), 1, '7', 'YEARS', lerp(-0.25, -0.04, drop));
+        if (lt > slam) { const p = seg(lt, slam, slam + 0.2); K.redX(540, 710, lerp(1.9, 1, eo(p)), clamp(p * 3)); }
         ctx.restore();
       } });
     cue(st, 'whoosh'); cue(st + 0.4, 'thud'); cue(st + slam + 0.1, 'slam');
@@ -135,9 +135,9 @@ export function buildShots() {
       draw(lt) {
         ctx.fillStyle = C.bg; ctx.fillRect(-300, -300, W + 600, H + 600);
         const k = eio(seg(lt, shrink, shrink + 0.35));
-        K.stopwatch(lerp(540, 250, k), lerp(720, 560, k), lerp(1, 0.55, k), lt * 14);
+        K.stopwatch(lerp(540, 250, k), lerp(670, 560, k), lerp(1, 0.55, k), lt * 14);
         const day = Math.min(3, 1 + Math.floor(lt / (shrink / 3)));
-        K.pill('DAY ' + day, lerp(540, 250, k), lerp(1130, 820, k), lerp(70, 48, k), C.ink, C.white, lt < 0.25 ? eob(seg(lt, 0, 0.25)) : 1);
+        K.pill('DAY ' + day, lerp(540, 250, k), lerp(1070, 820, k), lerp(70, 48, k), C.ink, C.white, lt < 0.25 ? eob(seg(lt, 0, 0.25)) : 1);
         if (lt > out) { const p = seg(lt, out, out + 0.75), gx = lerp(380, 1300, eio(p)); K.gum(gx, 1010, 2.2, 0, 1.25, 0.85); K.speedLines(gx - 60, 1010, 1 - p * 0.6); }
       } });
     cue(st, 'whoosh'); for (let i = 1; i < 3; i++) cue(st + i * shrink / 3, 'tock'); cue(st + out, 'zip');

@@ -10,7 +10,7 @@ track, any format ffmpeg reads). The music ducks under the voice.
 Sound rules (STYLE.md): every effect is soft and rounded, nothing above ~5 kHz, no ticks / hats / glitches / beeps.
 Cue types: whoosh slide pop plop gulp boing bubbles sizzle sparkle thud slam tock zip alarm  (+ gain, dur)
 """
-import json, subprocess, sys
+import hashlib, json, os, subprocess, sys
 from pathlib import Path
 import numpy as np
 from scipy import signal
@@ -23,6 +23,11 @@ cj = json.loads((P / 'data/cues.json').read_text())
 script = json.loads((P / 'script.json').read_text())
 DUR = float(cj['duration'])
 N = int(DUR * SR) + SR // 10
+# seamless loop (references/LOOPING.md): render 3 s past the end, then wrap that overhang onto the start
+_main = P / 'src/main.js'
+LOOP = bool(json.loads((P / 'script.json').read_text()).get('loop', True)) and _main.exists() and 'LOOP_X' in _main.read_text(encoding='utf-8', errors='ignore')
+LOOP_N = int(round(round(DUR * 30) / 30 * SR)); DUR_REAL = DUR
+if LOOP: DUR = DUR + 3.0; N = int(DUR * SR) + SR // 10
 
 
 def lp(x, f, o=2): b, a = signal.butter(o, min(f, SR / 2 - 100) / (SR / 2), 'low'); return signal.lfilter(b, a, x)
@@ -179,26 +184,53 @@ if vf.exists():
     rms = np.sqrt(np.mean(voice ** 2) + 1e-12); voice *= db(-19) / rms
     mix += voice
 # music
-mus = script.get('music', 'bed')
+# automatic choice by video type (scripts/pick_music.py): "music": "auto", no "music", or a library track id
+_SK = next((Path(d) for d in (os.environ.get('SKILL_DIR', ''), str(Path.home() / '.claude/skills/animated-video-skill')) if d and (Path(d) / 'scripts/pick_music.py').exists()), None)
+TRACK = None
+if _SK:
+    _r = subprocess.run([sys.executable, str(_SK / 'scripts/pick_music.py'), str(P), '--json'], capture_output=True, text=True, env={**os.environ, 'SKILL_DIR': str(_SK)})
+    if _r.returncode: sys.exit(_r.stderr or _r.stdout or 'pick_music failed')
+    TRACK = json.loads(_r.stdout.strip().splitlines()[-1]) or None
+mus = TRACK['file'] if TRACK else script.get('music') or 'auto'
+if mus == 'auto': sys.exit('mix: "music": "auto" needs the skill (scripts/pick_music.py and the music libraries): set SKILL_DIR')
+if TRACK: print(f"music auto-pick: {TRACK['track']} ({TRACK['title']}) for a {TRACK['type'] or 'chosen'} video")
 if mus and mus != 'none':
     m = music_bed() if mus == 'bed' else music_tension() if mus == 'tension' else music_bounce() if mus == 'bounce' else None
     if m is None:
         a = load_audio(P / mus)[:N]; m = np.zeros(N); m[:len(a)] = a.mean(1); m /= np.abs(m).max() + 1e-9
     m = np.stack([m, m], 1) * db(-24 if voice is not None else -20)
+    if TRACK:                                                                    # one level for every library track
+        m *= db(-30) / (np.sqrt(np.mean(m ** 2)) + 1e-9)
+        if not LOOP: fo = int(1.3 * SR); m[-fo:] *= np.linspace(1, 0, fo)[:, None]
     if voice is not None:                                                        # duck under the voice
         lev = np.abs(voice.mean(1)); lev = signal.lfilter([1 - 0.9995], [1, -0.9995], lev); lev /= lev.max() + 1e-9
         m *= (1 - 0.55 * np.clip(lev * 3, 0, 1))[:, None]
+    if LOOP:                                                                     # the music running past the end crossfades into the opening
+        xf = int(1.0 * SR); w = np.linspace(0, np.pi / 2, xf)[:, None]; m[:xf] = m[:xf] * np.sin(w) + m[LOOP_N:LOOP_N + xf] * np.cos(w); m[LOOP_N:] = 0
     mix += m
 # effects
-for c in cj['cues']:
+# real recorded effects (scripts/real_sfx.py, references/REAL_SFX.md): they replace the built-in sound of the cues they voiced
+REAL = None
+if (P / 'data/sfx_real.json').exists() and (P / 'data/sfx_real.wav').exists():
+    info = json.loads((P / 'data/sfx_real.json').read_text())
+    if info.get('cues_md5') == hashlib.md5((P / 'data/cues.json').read_bytes()).hexdigest(): REAL = info
+    else: print('the sound effects track is older than data/cues.json: ignored (run scripts/real_sfx.py again)')
+for ci, c in enumerate(cj['cues']):
+    if REAL and ci in REAL['voiced']: continue
     fn = FX.get(c['type'])
     if not fn: print('unknown cue type, skipped:', c['type']); continue
     x = fn(**({'d': c['dur']} if c.get('dur') else {}))
     x = lp(x, 5000) * db(LEVEL[c['type']]) * c.get('gain', 1.0) / (np.abs(x).max() + 1e-9) * 0.9
     i = int(c['t'] * SR); n = min(len(x), N - i)
     if n > 0 and i >= 0: pan = c.get('pan', 0.0); mix[i:i + n, 0] += x[:n] * (1 - max(0, pan)); mix[i:i + n, 1] += x[:n] * (1 + min(0, pan))
+if REAL:                                                                         # the real track starts REAL['lead'] s before 0
+    r = load_audio(P / 'data/sfx_real.wav'); r = r * db(REAL.get('peak_db', -9)) / (np.abs(r).max() + 1e-9); L = int(REAL['lead'] * SR)
+    body = r[L:L + N]; mix[:len(body)] += body
+    if LOOP: mix[LOOP_N - L:LOOP_N] += r[:L]                                     # its build-up before frame 0 ends the loop
+if LOOP:                                                                         # effects ringing past the end carry into the start
+    tail = mix[LOOP_N:].copy(); mix = mix[:LOOP_N]; mix[:len(tail)] += tail; DUR = DUR_REAL
 # master: gentle soft-clip, peak -1 dBFS
 mix = np.tanh(mix * 1.2) / 1.2
 mix *= db(-1) / (np.abs(mix).max() + 1e-9)
 wavfile.write(P / 'data/mix.wav', SR, (mix * 32767).astype(np.int16))
-print(f"data/mix.wav: {DUR:.2f} s · voice: {'yes' if voice is not None else 'NO (captions-only)'} · music: {mus} · {len(cj['cues'])} cues")
+print(f"data/mix.wav: {DUR:.2f} s · voice: {'yes' if voice is not None else 'NO (captions-only)'} · music: {TRACK['track'] if TRACK else mus} · {len(cj['cues'])} cues")

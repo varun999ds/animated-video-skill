@@ -1,0 +1,27 @@
+{
+  "title": "How Rainbows Form",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "pulse",
+  "sources": [
+    "NOAA National Weather Service, 'Rainbows' (JetStream): sunlight is refracted as it enters a raindrop, reflected off the back, and refracted again as it leaves; different colors bend by different amounts; the sun must be behind the observer",
+    "UK Met Office, 'How are rainbows formed?': red light is bent least and appears on the outside of the primary bow, violet on the inside; the bow's angular radius is about 42 degrees for red; each observer sees their own rainbow",
+    "NASA Space Place, 'What is a rainbow?': a rainbow is really a full circle; the ground blocks the lower part from view on the surface"
+  ],
+  "lines": [
+    { "text": "Rainbows aren't objects in the sky. They're light, tricked by raindrops.", "caps": "RAINBOWS AREN'T | OBJECTS | THEY'RE LIGHT, | TRICKED BY | RAINDROPS." },
+    { "text": "It starts when sunlight, which looks white, slams into a raindrop." },
+    { "text": "But white light is secretly every color mixed together." },
+    { "text": "As it enters the drop, it bends, and each color bends by a different amount." },
+    { "text": "Then it bounces off the back of the drop," },
+    { "text": "and bends again on the way out, fanning into a rainbow." },
+    { "text": "Red leaves at about forty two degrees, violet a little lower," },
+    { "text": "so your eyes see red on the outside, and violet on the inside." },
+    { "text": "Millions of drops do this at once, but only if the sun is behind you." },
+    { "text": "And here's the twist: it's really a full circle, the ground just gets in the way." },
+    { "text": "So no two people ever see the exact same rainbow.", "gap": 0.3 }
+  ]
+}

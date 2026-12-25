@@ -1,0 +1,69 @@
+{
+  "title": "How GTA 6 Is Created",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1,
+  "gap": 0.2,
+  "music": "auto",
+  "sources": [
+    "Reported team of about 6,000, roughly double Red Dead Redemption 2: libertycity.net / gamegpu (single original report, so narrated as 'reports say')",
+    "Budget estimates of roughly $1-3 billion are industry estimates, not official Rockstar figures: NME, mp1st",
+    "Work began around 2018, full production 2020; release delayed twice (fall 2025 > May 2026 > Nov 2026): gtaboom, cubix",
+    "Motion capture and testing are described as general game-industry practice; no Rockstar-specific tools are named"
+  ],
+  "lines": [
+    {
+      "text": "GTA 6 is one of the biggest games ever made. Here is how it gets built.",
+      "caps": "GTA 6 IS ONE OF | THE BIGGEST GAMES | EVER MADE | HERE'S HOW | IT GETS BUILT"
+    },
+    {
+      "text": "It starts on paper, with a story, a city, and thousands of ideas.",
+      "caps": "IT STARTS ON PAPER | A STORY | A CITY | THOUSANDS OF IDEAS"
+    },
+    {
+      "text": "Then artists build the world, one street at a time.",
+      "caps": "THEN ARTISTS | BUILD THE WORLD | ONE STREET | AT A TIME"
+    },
+    {
+      "text": "Reports say about six thousand people work on it, double the last Red Dead.",
+      "caps": "REPORTS SAY | ABOUT SIX THOUSAND | PEOPLE WORK ON IT | DOUBLE THE LAST | RED DEAD"
+    },
+    {
+      "text": "Actors wear motion capture suits, so every move looks real.",
+      "caps": "ACTORS WEAR | MOTION CAPTURE SUITS | SO EVERY MOVE | LOOKS REAL"
+    },
+    {
+      "text": "Programmers write code that runs the traffic, the weather and the crowds.",
+      "caps": "PROGRAMMERS WRITE CODE | THAT RUNS THE TRAFFIC | THE WEATHER | AND THE CROWDS"
+    },
+    {
+      "text": "Then testers hunt bugs for years.",
+      "caps": "THEN TESTERS | HUNT BUGS | FOR YEARS"
+    },
+    {
+      "text": "Estimates put the cost at one to three billion dollars.",
+      "caps": "ESTIMATES PUT THE COST | AT ONE TO | THREE BILLION | DOLLARS"
+    },
+    {
+      "text": "Work began around twenty eighteen, and the release date moved twice.",
+      "caps": "WORK BEGAN AROUND | TWENTY EIGHTEEN | THE RELEASE DATE | MOVED TWICE"
+    },
+    {
+      "text": "So next time you play a game city, remember how many people built it.",
+      "caps": "NEXT TIME YOU PLAY | A GAME CITY | REMEMBER HOW MANY | PEOPLE BUILT IT",
+      "gap": 0.3
+    }
+  ],
+  "thumb": {
+    "hooks": [
+      "WHO MAKES|GTA 6?",
+      "$3 BILLION|GAME?!"
+    ],
+    "badge": "HOW IT'S MADE ▶",
+    "frames": [
+      5,
+      20
+    ]
+  }
+}

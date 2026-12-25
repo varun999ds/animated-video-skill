@@ -1,0 +1,28 @@
+{
+  "title": "Why Do Fingers Crack?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.26,
+  "music": "bed",
+  "sources": [
+    "NPR Shots, 'Why knuckles crack' (2015): real-time MRI showed the pop comes with a gas-filled cavity forming in the joint fluid as the joint separates, in under about 310 milliseconds",
+    "University of Alberta, 'Pull my finger!' say scientists who solve knuckle-cracking riddle (2015): the cavity stays for up to about 20 minutes, so the joint cannot crack again until it fades",
+    "Kawchuk et al., PLOS ONE 2015 (PMC4398549): real-time MRI of metacarpophalangeal joint cavitation",
+    "Habitual knuckle cracking has not been shown to cause long-term harm in the research reviewed; the script says only 'so far, research hasn't shown'"
+  ],
+  "lines": [
+    { "text": "Why does your finger make that pop when you pull it?", "caps": "Why does your *finger | make that *pop?" },
+    { "text": "It isn't a bone snapping.", "caps": "It isn't a | *bone snapping" },
+    { "text": "Each knuckle is a joint, where two bones meet inside a sealed capsule.", "caps": "Each *knuckle | is a *joint | two bones in a | sealed *capsule" },
+    { "text": "The gap is filled with a slippery liquid called synovial fluid.", "caps": "The gap holds | *slippery liquid | called *synovial fluid" },
+    { "text": "When you pull, the bones separate fast, and the pressure drops.", "caps": "When you *pull | the bones *separate | and pressure *drops" },
+    { "text": "A tiny gas bubble forms in the gap. That's the pop.", "caps": "A tiny *gas bubble | forms in the *gap | that's the *pop" },
+    { "text": "Scientists caught it on real-time MRI in twenty fifteen.", "caps": "Caught on *MRI | in *2015" },
+    { "text": "The bubble lingers, so that knuckle won't crack again for about twenty minutes.", "caps": "The bubble *lingers | no cracking again | for about *20 minutes" },
+    { "text": "So far, research hasn't shown that it causes long-term harm.", "caps": "So far | research hasn't shown | *long-term harm" },
+    { "text": "So that crack is just a bubble.", "caps": "So that *crack | is just a *bubble", "gap": 0.2 }
+  ],
+  "thumb": { "hooks": ["WHY FINGERS|CRACK?", "IT'S NOT|A BONE!"], "badge": "THE SCIENCE ▶", "frames": [3, 14] }
+}

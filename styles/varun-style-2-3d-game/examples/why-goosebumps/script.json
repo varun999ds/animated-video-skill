@@ -1,0 +1,120 @@
+{
+  "title": "Why We Get Goosebumps",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1,
+  "gap": 0.2,
+  "music": "science-quest",
+  "sources": [
+    "Shwartz et al., Nature 2020 (Hsu lab, Harvard): a sympathetic nerve connects the arrector pili muscle to hair-follicle stem cells; cold activates it, the muscle contracts and the hair stands up",
+    "NIH MedlinePlus / Cleveland Clinic: goosebumps happen when tiny arrector pili muscles at the base of each hair contract, pulling the hair upright and raising the skin; triggers include cold, fear and strong emotion",
+    "Standard explanation (Britannica / Smithsonian): in furry ancestors the raised hair trapped a layer of warm air and made the animal look bigger; in humans the reflex is a leftover (vestigial)"
+  ],
+  "lines": [
+    {
+      "text": "Goosebumps are your body's leftover survival trick.",
+      "caps": "GOOSEBUMPS ARE | YOUR BODY'S | LEFTOVER | SURVIVAL TRICK"
+    },
+    {
+      "text": "Every hair grows from a tiny pocket, with a tiny muscle attached.",
+      "caps": "EVERY HAIR GROWS | FROM A TINY POCKET | WITH A TINY | MUSCLE ATTACHED"
+    },
+    {
+      "text": "When you're cold or scared, nerves tell that muscle to squeeze.",
+      "caps": "WHEN YOU'RE COLD | OR SCARED | NERVES TELL THAT | MUSCLE TO SQUEEZE"
+    },
+    {
+      "text": "It pulls the hair upright and pushes the skin up into a bump.",
+      "caps": "IT PULLS THE HAIR | UPRIGHT AND PUSHES | THE SKIN UP | INTO A BUMP"
+    },
+    {
+      "text": "For furry ancestors, fluffed-up fur trapped warm air or looked bigger.",
+      "caps": "FOR FURRY ANCESTORS | FLUFFED-UP FUR | TRAPPED WARM AIR | OR LOOKED BIGGER"
+    },
+    {
+      "text": "We barely have fur now, so only the bumps are left.",
+      "caps": "WE BARELY HAVE | FUR NOW | SO ONLY THE | BUMPS ARE LEFT"
+    },
+    {
+      "text": "Strong emotions, like a thrilling song, can trigger it too.",
+      "caps": "STRONG EMOTIONS | LIKE A THRILLING SONG | CAN TRIGGER | IT TOO"
+    },
+    {
+      "text": "So it's a tiny muscle doing an ancient job.",
+      "caps": "SO IT'S A TINY | MUSCLE | DOING AN | ANCIENT JOB",
+      "gap": 0.3
+    }
+  ],
+  "thumb": {
+    "hooks": [
+      "YOUR SKIN IS|DOING THIS?",
+      "GOOSEBUMPS|EXPLAINED"
+    ],
+    "badge": "THE SCIENCE ▶",
+    "frames": [
+      14.8,
+      23.62
+    ],
+    "hot": [
+      {
+        "frame": 15.55,
+        "hook": "WHY YOUR HAIR|STANDS UP!",
+        "focus": [
+          540,
+          960,
+          1.5
+        ],
+        "target": [
+          540,
+          610
+        ],
+        "ring": [
+          540,
+          610,
+          380
+        ],
+        "arrow": [
+          190,
+          330,
+          35,
+          1.1
+        ],
+        "emoji": "😱",
+        "emojiPos": [
+          900,
+          300
+        ]
+      },
+      {
+        "frame": 23.95,
+        "hook": "A MUSCLE PULLS|YOUR HAIR!",
+        "focus": [
+          520,
+          1000,
+          1.3
+        ],
+        "target": [
+          540,
+          540
+        ],
+        "ring": [
+          540,
+          560,
+          300
+        ],
+        "arrow": [
+          860,
+          330,
+          225,
+          1.1
+        ],
+        "emoji": "🤯",
+        "emojiPos": [
+          210,
+          330
+        ]
+      }
+    ]
+  }
+}

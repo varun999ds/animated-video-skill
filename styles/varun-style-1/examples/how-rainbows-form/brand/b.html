@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=common.css><style>
+.bg{background-image:url(bgB.jpg)}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse 90% 30% at 50% 50%,rgba(5,0,40,.5) 0,rgba(5,0,40,.3) 60%,rgba(5,0,40,0) 100%)}
+.frame{position:absolute;inset:22px;border:12px solid #FFE14D;border-radius:46px;box-shadow:inset 0 0 0 6px #1A0850,0 0 0 6px #1A0850}
+.spark{position:absolute;font-size:120px;color:#FFE14D;-webkit-text-stroke:8px #1A0850;paint-order:stroke fill;filter:drop-shadow(0 8px 0 #1A0850)}
+</style><div class=bg></div><div class=shade></div><div class=frame></div>
+<div class=hook>
+ <div class=ln style="font-size:150px"><span class=o>LIGHT GETS</span><span class="f w">LIGHT GETS</span></div>
+ <div class=ln style="font-size:190px"><span class=o>TRICKED</span><span class="f rb">TRICKED</span></div>
+ <div class=ln style="font-size:110px"><span class=o>BY A RAINDROP</span><span class="f y">BY A RAINDROP</span></div>
+</div>
+<div class=spark style="left:90px;top:640px">✦</div><div class=spark style="right:100px;top:1180px;font-size:90px">✦</div>
+<div class=pill style="top:1290px;font-size:64px">RAINDROP SCIENCE ▶</div>
+<img class=logo src=logo.png style="top:360px">
+<script>document.querySelectorAll('.hook .ln').forEach(l=>{const f=parseFloat(l.style.fontSize);let s=f;while(l.offsetWidth>960&&s>60){s-=4;l.style.fontSize=s+'px'}});</script>

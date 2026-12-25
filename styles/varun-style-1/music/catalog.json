@@ -1,0 +1,275 @@
+{
+ "about": "VarunStyle1 offline library; use script.json \"music\": \"<id>\" or \"auto\". Genres chosen from 2026 short-form trends: lo-fi, hyperpop, drill, ambient, latin/reggaeton, pop, short loopable cues.",
+ "tracks": {
+  "phonk-drift": {
+   "title": "Phonk Drift",
+   "genre": "phonk",
+   "bpm": 130,
+   "energy": 5,
+   "mood": "dark, aggressive, hypnotic",
+   "topics": "crime mystery dark car racing power villain danger secret underground ruthless empire",
+   "best_for": "dark facts, villains, speed, power, \"nobody tells you this\""
+  },
+  "drill-ice": {
+   "title": "Ice Drill",
+   "genre": "drill",
+   "bpm": 142,
+   "energy": 4,
+   "mood": "cold, serious, tense",
+   "topics": "money street serious crime economy fast facts city news gang cold investigation",
+   "best_for": "serious fast facts, money, news-style, street smart"
+  },
+  "hyperpop-glitter": {
+   "title": "Hyperpop Glitter",
+   "genre": "hyperpop",
+   "bpm": 160,
+   "energy": 5,
+   "mood": "chaotic, bright, playful",
+   "topics": "internet meme ai weird viral funny gen-z social media glitch fun crazy trend",
+   "best_for": "internet culture, memes, AI weirdness, chaotic fun facts"
+  },
+  "future-bass-lift": {
+   "title": "Future Bass Lift",
+   "genre": "future bass",
+   "bpm": 140,
+   "energy": 5,
+   "mood": "euphoric, soaring, emotional drop",
+   "topics": "space reveal achievement discovery future technology epic breakthrough record launch win",
+   "best_for": "big reveals, achievements, space, \"this changes everything\""
+  },
+  "tropical-sunset": {
+   "title": "Tropical Sunset",
+   "genre": "tropical house",
+   "bpm": 100,
+   "energy": 3,
+   "mood": "sunny, breezy, feel-good",
+   "topics": "travel geography summer nature beach island holiday ocean food paradise world",
+   "best_for": "travel, geography, nature, summer, light-hearted explainers"
+  },
+  "deep-house-night": {
+   "title": "Deep House Night",
+   "genre": "deep house",
+   "bpm": 122,
+   "energy": 4,
+   "mood": "sleek, nocturnal, sophisticated",
+   "topics": "technology city science night design future architecture engineering data sophisticated",
+   "best_for": "tech, science, design, sleek urban explainers"
+  },
+  "garage-2step": {
+   "title": "Garage 2-Step",
+   "genre": "UK garage",
+   "bpm": 132,
+   "energy": 4,
+   "mood": "skippy, cool, urban",
+   "topics": "culture city lifestyle fashion trend music london street style people society",
+   "best_for": "culture, lifestyle, city and society topics"
+  },
+  "dnb-rush": {
+   "title": "Drum & Bass Rush",
+   "genre": "drum and bass",
+   "bpm": 172,
+   "energy": 5,
+   "mood": "fast, intense, adrenaline",
+   "topics": "speed race sports physics energy fast extreme action science power engine competition",
+   "best_for": "speed, sports, physics, energy, \"in 30 seconds\""
+  },
+  "electro-pop-sparkle": {
+   "title": "Electro-Pop Sparkle",
+   "genre": "electro pop",
+   "bpm": 112,
+   "energy": 4,
+   "mood": "bright, friendly, catchy",
+   "topics": "general lifestyle friendly how things work everyday fun facts intro channel happy simple",
+   "best_for": "safe all-rounder: friendly explainers and channel intros"
+  },
+  "lofi-rain": {
+   "title": "Lofi Rain",
+   "genre": "lofi hip-hop",
+   "bpm": 76,
+   "energy": 2,
+   "mood": "cozy, calm, reflective",
+   "topics": "study psychology memory focus calm sleep mind brain habit learning rain reading relax",
+   "best_for": "psychology, memory, learning, calm explainers"
+  },
+  "chillhop-jazz": {
+   "title": "Chillhop Jazz Cafe",
+   "genre": "jazz hop",
+   "bpm": 88,
+   "energy": 2,
+   "mood": "smooth, warm, intellectual",
+   "topics": "history culture books coffee philosophy art literature biography classic wisdom",
+   "best_for": "history, books, art, philosophy, biography"
+  },
+  "boom-bap-classic": {
+   "title": "Boom Bap Classic",
+   "genre": "boom bap",
+   "bpm": 92,
+   "energy": 3,
+   "mood": "gritty, confident, nostalgic",
+   "topics": "history biography street culture economics hip hop story legacy rise fall business classic",
+   "best_for": "history, biographies, rise-and-fall stories, economics"
+  },
+  "afrobeats-glow": {
+   "title": "Afrobeats Glow",
+   "genre": "afrobeats",
+   "bpm": 108,
+   "energy": 4,
+   "mood": "joyful, danceable, warm",
+   "topics": "dance culture food travel joy africa celebration festival people music lifestyle party",
+   "best_for": "world cultures, food, celebration, dance, joyful stories"
+  },
+  "reggaeton-heat": {
+   "title": "Reggaeton Heat",
+   "genre": "reggaeton",
+   "bpm": 96,
+   "energy": 4,
+   "mood": "sultry, rhythmic, confident",
+   "topics": "trending people fashion fun facts celebrity latin spanish dance party summer popular viral",
+   "best_for": "trending topics, people, fashion, party energy"
+  },
+  "latin-guitar-pop": {
+   "title": "Latin Guitar Pop",
+   "genre": "latin pop",
+   "bpm": 100,
+   "energy": 3,
+   "mood": "warm, romantic, sunny",
+   "topics": "world cultures food spain mexico latin travel romance love art festival tradition",
+   "best_for": "world cultures, food, art, love and tradition stories"
+  },
+  "chiptune-quest": {
+   "title": "Chiptune Quest",
+   "genre": "8-bit",
+   "bpm": 140,
+   "energy": 4,
+   "mood": "playful, nostalgic, adventurous",
+   "topics": "gaming retro coding puzzle computer arcade pixel software hacker nintendo level",
+   "best_for": "gaming, retro tech, coding, puzzles, tutorials"
+  },
+  "vaporwave-mall": {
+   "title": "Vaporwave Mall",
+   "genre": "vaporwave",
+   "bpm": 70,
+   "energy": 2,
+   "mood": "dreamy, nostalgic, surreal",
+   "topics": "nostalgia retro internet design 80s 90s memory mall aesthetic dream old tech vhs",
+   "best_for": "nostalgia, retro internet, design history, dreamy content"
+  },
+  "trailer-epic": {
+   "title": "Epic Trailer",
+   "genre": "cinematic trailer",
+   "bpm": 90,
+   "energy": 5,
+   "mood": "monumental, dramatic, heroic",
+   "topics": "war empire history disaster space universe epic ancient battle extinction legend rise collapse",
+   "best_for": "wars, empires, disasters, big history, \"the biggest ever\""
+  },
+  "piano-heart": {
+   "title": "Piano Heart",
+   "genre": "emotional piano",
+   "bpm": 72,
+   "energy": 2,
+   "mood": "tender, hopeful, moving",
+   "topics": "human story health brain memory inspiration emotion love hope family journey growth healing life",
+   "best_for": "human stories, health, inspiration, emotional explainers"
+  },
+  "space-ambient": {
+   "title": "Space Ambient",
+   "genre": "ambient",
+   "bpm": 60,
+   "energy": 1,
+   "mood": "vast, calm, wondrous",
+   "topics": "space universe ocean physics cosmos planet stars deep sea astronomy quantum nature wonder time",
+   "best_for": "space, deep ocean, physics, wonder, slow documentary tone"
+  },
+  "mystery-noir": {
+   "title": "Mystery Noir",
+   "genre": "noir",
+   "bpm": 84,
+   "energy": 3,
+   "mood": "suspicious, smoky, intriguing",
+   "topics": "mystery unsolved secret detective true crime conspiracy hidden case investigation spy missing",
+   "best_for": "mysteries, unsolved cases, true crime, secrets"
+  },
+  "horror-drone": {
+   "title": "Horror Drone",
+   "genre": "dark ambient",
+   "bpm": 60,
+   "energy": 3,
+   "mood": "creepy, uneasy, ominous",
+   "topics": "horror creepy scary dark deep sea abyss disturbing paranormal nightmare monster fear",
+   "best_for": "creepy facts, horror, deep sea, dark science"
+  },
+  "suspense-clock": {
+   "title": "Suspense Clock",
+   "genre": "thriller",
+   "bpm": 100,
+   "energy": 4,
+   "mood": "tense, ticking, urgent",
+   "topics": "countdown thriller survival disaster what if danger emergency deadline time escape race clock",
+   "best_for": "countdowns, survival, \"what if\" disasters, thrillers"
+  },
+  "corporate-rise": {
+   "title": "Corporate Rise",
+   "genre": "uplifting corporate",
+   "bpm": 112,
+   "energy": 3,
+   "mood": "optimistic, driven, professional",
+   "topics": "business productivity startup money success career motivation self improvement habit growth work leadership",
+   "best_for": "business, productivity, self-improvement, careers"
+  },
+  "ukulele-sunny": {
+   "title": "Ukulele Sunshine",
+   "genre": "acoustic pop",
+   "bpm": 104,
+   "energy": 2,
+   "mood": "cheerful, light, whimsical",
+   "topics": "kids comedy animals funny light cute happy cartoon fun facts friendly easy playful pets",
+   "best_for": "kids, animals, comedy, light fun facts"
+  },
+  "funk-groove": {
+   "title": "Funk Groove",
+   "genre": "funk",
+   "bpm": 105,
+   "energy": 4,
+   "mood": "groovy, cheeky, confident",
+   "topics": "comedy culture retro food 70s fun groove dance party personality quirky weird",
+   "best_for": "comedy, quirky facts, retro culture, personality"
+  },
+  "disco-strut": {
+   "title": "Disco Strut",
+   "genre": "disco",
+   "bpm": 118,
+   "energy": 4,
+   "mood": "glittering, joyful, confident",
+   "topics": "celebration history music fashion 70s party dance nightlife glamour festival hits",
+   "best_for": "celebrations, music history, fashion, glam topics"
+  },
+  "cyber-industrial": {
+   "title": "Cyber Industrial",
+   "genre": "industrial synth",
+   "bpm": 128,
+   "energy": 5,
+   "mood": "cold, mechanical, dystopian",
+   "topics": "ai cybersecurity robot hacking dystopia machine surveillance cyberpunk data malware tech danger",
+   "best_for": "AI risks, cybersecurity, robots, dystopian tech"
+  },
+  "orchestral-adventure": {
+   "title": "Orchestral Adventure",
+   "genre": "adventure orchestral",
+   "bpm": 112,
+   "energy": 4,
+   "mood": "sweeping, brave, curious",
+   "topics": "exploration nature adventure geography discovery history journey explorer wildlife documentary mountain ocean",
+   "best_for": "exploration, nature documentaries, geography, discovery"
+  },
+  "wobble-drop": {
+   "title": "Wobble Drop",
+   "genre": "dubstep",
+   "bpm": 140,
+   "energy": 5,
+   "mood": "heavy, shocking, explosive",
+   "topics": "extreme shocking gaming science power explosion record biggest strongest insane crazy danger battle",
+   "best_for": "shocking facts, extremes, gaming, \"biggest ever\""
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "TITLE",
+  "voice": "af_heart", "speed": 1.08, "lead": 0.05, "outro": 0.0, "gap": 0.2, "loop": true,
+  "music": "auto",
+  "score": { "bpm": 100 },
+  "sources": ["SOURCE: what it supports"],
+  "hook": { "tease": "WORDS SPOKEN BY 5 S", "payoff": "WORDS IN THE SECOND HALF" },
+  "engage": { "reveal": "WORDS THAT OPEN THE FIRST REVEAL", "question": "Would you stay, or would you leave?" },
+  "publish": { "title": "TITLE WITHOUT HASHTAGS", "hashtags": ["#science", "#facts", "#didyouknow"], "pinned_comment": "Would you stay, or would you leave?" },
+  "story": { "kind": "real", "example": "WORDS THAT OPEN THE EXAMPLE", "facts": ["WORDS OPENING FACT 1", "WORDS OPENING FACT 2"], "beats": ["WORDS OPENING A MINI-HOOK"] },
+  "lines": [
+    { "text": "First line, completed by the last one?", "caps": "First line, | completed by | the last one?" },
+    { "text": "The middle lines go here.", "caps": "The middle lines | go here." },
+    { "text": "Would you stay, or would you leave?", "caps": "Would you stay, | or would | you leave?" },
+    { "text": "Decide fast, because it all starts if", "caps": "Decide fast, | because it | all starts if", "gap": 0.12 }
+  ],
+  "thumb": { "badge": "THE SCIENCE ▶",
+    "hooks": ["QUESTION|HOOK?", "SHOCK|HOOK", "IT'S NOT|WHAT YOU THINK", "NUMBER|HOOK", "CAN YOU|GUESS?"],
+    "frames": [0.5, 1.5, 2.5, 3.5, 4.2], "focus": [[540, 860], [540, 860], [540, 860], [540, 860], [540, 860]] }
+}

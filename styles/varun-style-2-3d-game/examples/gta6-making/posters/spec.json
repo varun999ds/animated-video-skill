@@ -1,0 +1,60 @@
+{
+ "out": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/gta6-making/renders/posters",
+ "logo": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/gta6-making/brand/the-yoda-labs-logo-square.png",
+ "stills": {
+  "map": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/gta6-posters/review/p/t2.00.jpg",
+  "coins": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/gta6-posters/review/p/t7.00.jpg",
+  "mocap": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/gta6-posters/review/p/t12.00.jpg"
+ },
+ "items": [
+  {
+   "tpl": "stat",
+   "still": "coins",
+   "zoom": 1.1,
+   "fy": 0.6,
+   "ay": 0.5,
+   "num": "UP TO $3B",
+   "unit": "FOR GTA 6?",
+   "vs": "ESTIMATE, NOT OFFICIAL"
+  },
+  {
+   "tpl": "question",
+   "still": "map",
+   "zoom": 1.1,
+   "fy": 0.4,
+   "ay": 0.35,
+   "q": "?",
+   "big": "WHO MAKES<br>GTA 6?",
+   "sub": "~6,000 REPORTED"
+  },
+  {
+   "tpl": "breaking",
+   "still": "mocap",
+   "zoom": 1.1,
+   "fy": 0.55,
+   "ay": 0.4,
+   "label": "HOW IT'S MADE",
+   "headline": "MOTION CAPTURE<br>EXPLAINED",
+   "sub": "HOW GAME HEROES MOVE"
+  },
+  {
+   "tpl": "cinema",
+   "still": "map",
+   "zoom": 1.1,
+   "fy": 0.4,
+   "ay": 0.3,
+   "pre": "BEHIND THE SCENES",
+   "title": "MAKING GTA 6",
+   "tagline": "THOUSANDS OF PEOPLE, YEARS OF WORK"
+  },
+  {
+   "tpl": "alarm",
+   "still": "mocap",
+   "zoom": 1.1,
+   "fy": 0.55,
+   "ay": 0.45,
+   "big": "REAL OR CODE?",
+   "banner": "HOW HEROES MOVE"
+  }
+ ]
+}

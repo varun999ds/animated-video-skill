@@ -1,9 +1,15 @@
 # Deep Dive 3D: stylized 3D "What happens if…?" explainers, 9:16 (the flagship)
 
+> **Music is automatic** (owner rule 2026-11-29): every video gets the track that fits its TYPE, chosen by `scripts/pick_music.py` (every `mix.py` runs it). Keep `"music": "auto"`, set `"video_type"` in script.json to the right one (`mystery horror survival space history tech money mind body nature travel gaming speed comedy inspiring science`; without it the type is guessed from the words), and on the plan screen name the type and the pick + 2 alternates (`scripts/py scripts/pick_music.py <project> --fresh`). A track id, a file, a built-in bed, `"score"` or `"none"` only when the owner asks. This replaces older music notes in this file.
+
 Real 3D, rendered in the browser with three.js: sculpted stylized people in warm sunlit sets, glowing x-ray cutaways,
 camera journeys through blood vessels, shallow focus, a camera that never stops moving. Curious, shocking, satisfying.
 Example: `example/` = **WHAT HAPPENS IF YOU HOLD YOUR BREATH?** (37 s, 11 shots). Style sheet: `style-sheet.png`
 (regenerate it by opening `example/sheet.html` through `node tools/capture.mjs preview`).
+
+> **Length and ending (every new video, owner rule 2026-12-01):** `references/ENGAGEMENT.md` wins over lengths and endings written below: 30-45 s and never above 45 s, told as a story with an example and shocking facts (`references/STORY.md`), first reveal by 8 s, one question to the viewer, then a bridge that flows into line 0 (no stock "Now ask yourself:").
+
+> **Detail and punch (every new video, owner rule 2026-12-02):** `references/DETAIL.md` applies to this style: complete subjects (five-finger hands, eyes with lids, ears, feet), crisp contrasty frames with real blacks and distinct colours (no haze), a detailed hero, a dressed world, background life and one rewarding detail per shot; `qa.py` runs `scripts/detail_check.py`.
 
 ## 1. The look (rules)
 - **Three worlds, and every video moves between them:** (A) the real world: a person in a warm, sunlit set (kitchen),
@@ -14,7 +20,7 @@ Example: `example/` = **WHAT HAPPENS IF YOU HOLD YOUR BREATH?** (37 s, 11 shots)
 - **The camera always moves:** every shot pushes in, orbits or drifts (lerp the camera between two points over the shot).
 - **No gore.** Injury or danger is shown as x-ray, glow, red alarm colour or a warning sign, never wounds.
 - People: one sculpted body, many looks (`new Human({ skin, shirt, pants, shoes, hair, iris })`). Faces are calm and
-  readable; avoid hand close-ups (hands are simple mittens).
+  readable. **Hands have five fingers** (thumb, four fingers with two bones each, knuckles, nails; `pose({ handL, handR })` curls 0 open … 1 fist), so hands can point, hold and grip; show them in clear poses, never flat paddles.
 - Captions: sentence case, 1-3 words, white with a dark outline, one yellow word (`src/core/captions.js`, y 1480).
   Labels: small dark pills with a leader line (`label()`), counters/facts as pills (`pill()`), `warning()` for danger.
 
@@ -56,3 +62,22 @@ without one (or a cloud sandbox) render with `SOFTWARE_GL=1 QS='&res=0.6&aa=0&sh
 - Seat backs / props between camera and subject: keep the camera in clear space (centre of an aisle).
 - Overlays on faces: check every frame where a pill or warning appears.
 - The x-ray body must be x-ray everywhere except the head (`setBodyMaterial`).
+
+## Standards (all styles)
+Platform file, safe zones, far camera, watermark, 5 thumbnails (`references/THUMBNAILS.md`) and the music rules are in `references/UNIVERSAL_STANDARDS.md` (rules A1-A7 apply to this style automatically through the shared scripts; this style still uses the legacy procedural music beds).
+
+## 7. Joint kit and poster thumbnails (added with "Why do fingers crack?")
+
+**Current thumbnail rule (2026-11-28): `references/THUMBNAILS.md` is the default and replaces the older thumbnail notes and kits in this file; use those only if the owner asks for them.**
+- `core/joint.js`: `xrayHand()` (cyan glass hand with glowing finger bones; `setPull(i, p)` slides a finger's knuckle, `finger[i].knuckle.material.emissiveIntensity` flashes it) and `knuckle(E)` (macro joint: two bone ends, membrane, synovial fluid, gas bubble, pop ring; `update(t, { gap, bubble, flash, fluid })`). Full example: `examples/finger-crack/`.
+- Transparent meshes inside a transparent membrane: set `depthWrite: false` on the membrane/fluid or objects behind its front wall vanish (the bubble was invisible until we did). Prefer `MeshBasicMaterial` for bubbles.
+- Hands now have real fingers (`human.js` `makeHand`); the x-ray swap (`setBodyMaterial`) turns them to glass with the rest of the body.
+- Thumbnails: capture clean poster stills (`QS="&nocap=1" node tools/capture.mjs frames review/p "2,7,12"` from a copy with poster shots) and run the VarunStyle2 poster kit `styles/varun-style-2-3d-game/thumbs/make_posters.mjs` (spec in `examples/finger-crack/posters/spec.json`). Lead with a macro or x-ray still.
+
+## 8. Punch, hands and detail (owner rule 2026-12-02, `references/DETAIL.md`)
+- **Engine:** `engine.js` now has the punch grade (Neutral tone map, black point, S curve `look.contrast` 0.36+, vibrance `look.sat` 1.34, sharpening, local contrast, less flat fill light via `punch(scene)`), and renders 3D at 1.4x then downsamples (about 25% slower; `?res=1` for quick checks). Bloom is kept for the x-ray glow.
+- **Hands:** `Human` hands have five fingers; `pose({ handL: 0.9 })` makes a fist, `0` opens them. Held props go in `h.arm.L.hand` / `h.arm.R.hand` (palm faces the body).
+- **Kitchen dressing:** yellow walls, teal cabinets, tile backsplash, fruit bowl, clock, curtains, pendant lamps, rug, mugs and pictures (`sets.js`). New sets get the same kind of dressing: a hero, props that say where we are, background life, one reward detail.
+- **X-ray stage:** brighter grid and rings, drifting motes (`update(t)`), and a warm head key so the head reads as skin. Keep `XLOOK.bloomThreshold` high enough that the head does not glow white.
+- **Shader safety:** fresnel `pow()` always takes `max(x, 0.0)`; a tiny negative made a black NaN block at some render sizes.
+- New videos copy `example/` when the project is created: projects made before this change need `src/core` refreshed from `example/src/core`.

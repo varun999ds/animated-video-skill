@@ -11,6 +11,9 @@ word-synced captions, animation, sound effects and music, rendered to MP4. No AI
 5. **Paper Atlas**: history in cut paper and maps. Example: *How one bakery burned down London*.
 6. **Tall Tale 3D**: funny true stories, flat 2D cartoon people in a sunny 3D world. Example: *The girl who was mailed to grandma*.
 
+7. **VarunStyle1**: vivid cinematic 3D explainers with real-looking 3D people, POV gloved hands, glittering sea / seabed / shop worlds and viral yellow-highlight captions. Example: *How a pearl is born*.
+8. **VarunStyle2-3DGame**: hyper-real game-look 3D (resort pool, glass-tower street, test lab, hero T. rex, game HUD overlays, bright vibrant colour). Example: *Could you outrun a T. rex?*
+
 **How it works**
 script.json → Kokoro voice (local, free) → Whisper word timings (local, free) → shots drawn in code, each cut and caption
 placed on its word → procedural sound + music → headless Chrome captures every frame → ffmpeg renders the MP4.

@@ -1,0 +1,6 @@
+# the bundled style library: large, and its docs may not be redistributed (references/LIBRARY_STYLES.md)
+library/
+# derived from library docs, and a template copied from a library-styled film
+references/STYLE_INDEX.md
+# screenshots of other creators' videos: look references, not ours to publish
+SampleScreenshots/

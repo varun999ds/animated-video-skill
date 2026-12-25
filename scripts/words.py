@@ -15,6 +15,8 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 norm = lambda w: re.sub(r'[^a-z0-9]+', '', w.lower())
+NUMBERS = set('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen '
+              'eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion'.split())
 
 
 def align(script_words, heard, t0, t1):
@@ -54,6 +56,7 @@ def inline_fallback(P, S):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('project'); ap.add_argument('--audio'); a = ap.parse_args()
     P = Path(a.project); S = json.loads((P / 'script.json').read_text())
+    (P / 'data/voice_check.json').unlink(missing_ok=True)
     try:
         from faster_whisper import WhisperModel
         model = WhisperModel('small.en', device='cpu', compute_type='int8')
@@ -77,6 +80,12 @@ def main():
     toks = [(w, i) for i, ln in enumerate(S['lines']) for w in ln['text'].split() if norm(w)]
     dur_audio = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(P / 'data/narration.wav')], capture_output=True, text=True).stdout)
     times = align([w for w, _ in toks], heard, 0.0, dur_audio)
+    # script words Whisper did not hear as written (a mispronounced name shows up here; numbers often do too): qa.py reads it
+    blocks = SequenceMatcher(None, [norm(w) for w, _ in toks], [norm(h[0]) for h in heard], autojunk=False).get_matching_blocks()
+    ok = {b.a + k for b in blocks for k in range(b.size)}
+    said = ''.join(norm(h[0]) for h in heard)                      # "light-day" heard as two words is fine; Whisper writes numbers as digits
+    missed = [w for i, (w, _) in enumerate(toks) if i not in ok and norm(w) not in NUMBERS and not ('-' in w and norm(w) in said)]
+    (P / 'data/voice_check.json').write_text(json.dumps({'not_heard': missed}))
     words = [{'w': w, 'line': i, 's': round(s, 3), 'e': round(e, 3)} for (w, i), (s, e) in zip(toks, times)]
     if a.audio or not (P / 'data/lines.json').exists():
         lines = []

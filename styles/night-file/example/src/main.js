@@ -11,7 +11,7 @@ const cv = document.getElementById('cv'), GL = document.getElementById('gl');
 setCtx(cv.getContext('2d'));
 const OP = (window.OP = { ready: false });
 
-function draw(t) {
+function frameAt(t, cap = true) {
   t = clamp(t, 0, T.dur - 1e-4);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   const S = OP._shots; let i = S.length - 1; while (i > 0 && S[i].at > t) i--;
@@ -19,15 +19,28 @@ function draw(t) {
   const blit = () => ctx.drawImage(GL, 0, 0, W, H);
   ctx.save(); sh.draw(lt, d, t, blit); ctx.restore();
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
-  const fade = Math.min(clamp(t / 0.25), clamp((T.dur - t) / 0.4));
+  const fade = OP.loop ? 1 : Math.min(clamp(t / 0.25), clamp((T.dur - t) / 0.4));
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
-  drawCaption(t);
+  if (cap && !/[?&]nocap/.test(location.search)) drawCaption(t);   // ?nocap=1 = clean frames for thumbnails (QS='&nocap=1')
+}
+
+// SEAMLESS LOOP (script.json "loop", default true, see references/LOOPING.md): no fade to black; the last LOOP_X seconds
+// dissolve into the opening frame, so the replay starts exactly where the video ended.
+const LOOP_X = 0.45; let opening = null;
+function draw(t) {
+  const k = OP.loop ? clamp((t - (T.dur - LOOP_X)) / LOOP_X) : 0;
+  if (k <= 0) { frameAt(t); return; }
+  if (!opening) { frameAt(0, false); opening = document.createElement('canvas'); opening.width = cv.width; opening.height = cv.height; opening.getContext('2d').drawImage(cv, 0, 0); }
+  frameAt(t, false);
+  const c = cv.getContext('2d'); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = k * k * (3 - 2 * k); c.drawImage(opening, 0, 0); c.restore();
+  if (!/[?&]nocap/.test(location.search)) drawCaption(Math.min(t, T.dur - 1e-4));   // the last words stay readable over the dissolve
 }
 
 (async () => {
   try {
     await document.fonts.load('900 100px Inter'); await document.fonts.load('700 100px FreeMono');
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
+    OP.loop = script.loop !== false;
     await loadTiming();
     buildCaptions(script);
     GL.width = Math.round(1080 * RES); GL.height = Math.round(1920 * RES);

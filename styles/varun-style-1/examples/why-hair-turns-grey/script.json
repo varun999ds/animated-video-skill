@@ -1,0 +1,33 @@
+{
+  "title": "Why Hair Turns Grey",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.2,
+  "music": "deep-house-night",
+  "sources": [
+    "NIH / Harvard (Nature, 2020, Nishimura lab): melanocyte stem cells in the hair follicle bulge supply the pigment cells that color each new hair; with age they get stuck and are lost, so new hair grows without pigment",
+    "FASEB Journal 2009 (Wood et al.): hydrogen peroxide builds up in the follicle with age and bleaches hair from within; oxidative stress damages the pigment machinery",
+    "Nature 2020 (Zhang et al., Harvard): stress-driven nerve signals deplete melanocyte stem cells in mice; eLife 2021 (Rosenberg et al., Columbia): greying linked to stress can partly reverse in people",
+    "Genetics set the age: first greys commonly appear from the mid-thirties onward, earlier or later depending on family and ancestry"
+  ],
+  "lines": [
+    { "text": "Your hair isn't turning grey. It's losing its color.", "caps": "YOUR HAIR ISN'T | TURNING GREY | IT'S LOSING | ITS COLOR" },
+    { "text": "Every hair grows from a tiny pocket in your skin, called a follicle.", "caps": "EVERY HAIR GROWS | FROM A TINY POCKET | CALLED A FOLLICLE" },
+    { "text": "Inside, pigment cells paint each new hair, like a printer loading ink.", "caps": "PIGMENT CELLS | PAINT EACH HAIR | LIKE A PRINTER | LOADING INK" },
+    { "text": "Those cells are refilled by stem cells, a tiny color reserve.", "caps": "STEM CELLS | REFILL THEM | A TINY | COLOR RESERVE" },
+    { "text": "But with age, stress and genes, that reserve slowly runs out.", "caps": "BUT WITH AGE, | STRESS AND GENES | THAT RESERVE | RUNS OUT" },
+    { "text": "Oxidative stress, like built-up peroxide, damages the pigment cells too.", "caps": "OXIDATIVE STRESS | LIKE PEROXIDE | DAMAGES THE | PIGMENT CELLS" },
+    { "text": "No pigment, and the new hair grows out clear.", "caps": "NO PIGMENT | AND NEW HAIR | GROWS OUT | CLEAR" },
+    { "text": "It looks grey or white because clear hair scatters light.", "caps": "IT LOOKS GREY | BECAUSE CLEAR HAIR | SCATTERS LIGHT" },
+    { "text": "Genes decide when. Many people see their first grey in their thirties.", "caps": "GENES DECIDE WHEN | MANY SEE THEIR | FIRST GREY | IN THEIR THIRTIES" },
+    { "text": "Stress can speed it up, and some studies show it can even reverse.", "caps": "STRESS CAN SPEED | IT UP | SOME STUDIES | SHOW IT REVERSES" },
+    { "text": "So grey hair isn't dirty or old. It's just color that stopped loading.", "caps": "GREY HAIR ISN'T OLD | IT'S JUST COLOR | THAT STOPPED | LOADING", "gap": 0.3 }
+  ],
+  "thumb": {
+    "hooks": ["YOUR HAIR|ISN'T GREY|IT'S CLEAR", "RUNNING OUT|OF COLOR"],
+    "badge": "THE SCIENCE ▶",
+    "frames": [11, 20]
+  }
+}

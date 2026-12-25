@@ -1,0 +1,275 @@
+{
+ "about": "VarunStyle2-3DGame offline library (30 game-flavoured tracks); use script.json \"music\": \"<id>\" or \"auto\". Genres follow short-form guidance: high-energy beats for action/comedy, steady moderate beds under voice-over, mood-led cinematic and lo-fi cues.",
+ "tracks": {
+  "boss-fight": {
+   "title": "Boss Fight",
+   "genre": "orchestral rock",
+   "bpm": 150,
+   "energy": 5,
+   "mood": "huge, dramatic, relentless",
+   "topics": "giant monster dinosaur battle boss danger fight attack predator beast what if epic threat",
+   "best_for": "giant creatures, battles, \"what if\" threats"
+  },
+  "chase-sequence": {
+   "title": "Chase Sequence",
+   "genre": "driving electro",
+   "bpm": 156,
+   "energy": 5,
+   "mood": "fast, urgent, adrenaline",
+   "topics": "chase car police speed escape race run pursuit highway getaway fast cops traffic",
+   "best_for": "chases, speed, cars, escapes"
+  },
+  "arcade-rush": {
+   "title": "Arcade Rush",
+   "genre": "chiptune",
+   "bpm": 168,
+   "energy": 5,
+   "mood": "bouncy, competitive, bright",
+   "topics": "game arcade score level win points retro pixel challenge high score race speedrun",
+   "best_for": "games, challenges, scoreboards, speedruns"
+  },
+  "heist-groove": {
+   "title": "Heist Groove",
+   "genre": "jazz-funk",
+   "bpm": 112,
+   "energy": 4,
+   "mood": "sly, cool, confident",
+   "topics": "heist plan crew secret mission thief steal robbery trick clever spy team operation",
+   "best_for": "plans, heists, clever tricks, team missions"
+  },
+  "monster-stomp": {
+   "title": "Monster Stomp",
+   "genre": "trap metal",
+   "bpm": 140,
+   "energy": 5,
+   "mood": "heavy, menacing, fun",
+   "topics": "giant creature stomp huge big size weight power dinosaur elephant strongest biggest monster mass",
+   "best_for": "size, weight, strength comparisons"
+  },
+  "slapstick-sprint": {
+   "title": "Slapstick Sprint",
+   "genre": "quirky comedy",
+   "bpm": 128,
+   "energy": 4,
+   "mood": "silly, bouncy, mischievous",
+   "topics": "comedy funny silly prank fail accident cartoon weird awkward oops blunder humor",
+   "best_for": "comedy, fails, silly scenarios"
+  },
+  "trap-hustle": {
+   "title": "Trap Hustle",
+   "genre": "trap",
+   "bpm": 140,
+   "energy": 4,
+   "mood": "swagger, modern, punchy",
+   "topics": "money rich luxury hotel resort expensive lifestyle status brand business city nightlife vip",
+   "best_for": "money, luxury, status, city life"
+  },
+  "electro-swing-spy": {
+   "title": "Electro Swing Spy",
+   "genre": "electro swing",
+   "bpm": 124,
+   "energy": 4,
+   "mood": "stylish, playful, suspicious",
+   "topics": "spy agent mystery detective sneaky stealth secret investigation case clever undercover",
+   "best_for": "spies, sneaky stories, detective explainers"
+  },
+  "big-room-drop": {
+   "title": "Big Room Drop",
+   "genre": "big room edm",
+   "bpm": 128,
+   "energy": 5,
+   "mood": "euphoric, massive, festival",
+   "topics": "celebration festival crowd party win victory reveal huge record stadium energy hype",
+   "best_for": "big reveals, victories, party scenes"
+  },
+  "combat-drums": {
+   "title": "Combat Drums",
+   "genre": "percussive action",
+   "bpm": 132,
+   "energy": 5,
+   "mood": "tribal, intense, heroic",
+   "topics": "war army survival hunt tribe fight strength prehistoric jungle predator wild hunt battle",
+   "best_for": "hunts, survival, prehistoric, battle"
+  },
+  "open-world-cruise": {
+   "title": "Open World Cruise",
+   "genre": "synth pop",
+   "bpm": 108,
+   "energy": 3,
+   "mood": "free, sunny, road-trip",
+   "topics": "travel explore city world open adventure drive map geography journey vacation tourism sun",
+   "best_for": "travel, cities, geography, open-world feel"
+  },
+  "resort-bounce": {
+   "title": "Resort Bounce",
+   "genre": "tropical pop",
+   "bpm": 102,
+   "energy": 3,
+   "mood": "sunny, relaxed, bright",
+   "topics": "hotel pool resort beach summer vacation holiday sun tropical relax palm travel water swim",
+   "best_for": "pools, holidays, summer, hotels"
+  },
+  "city-pulse": {
+   "title": "City Pulse",
+   "genre": "deep tech",
+   "bpm": 124,
+   "energy": 3,
+   "mood": "urban, steady, modern",
+   "topics": "city skyscraper urban architecture street traffic engineering infrastructure planning design transport",
+   "best_for": "cities, buildings, infrastructure"
+  },
+  "science-quest": {
+   "title": "Science Quest",
+   "genre": "bright synth",
+   "bpm": 116,
+   "energy": 3,
+   "mood": "curious, clever, optimistic",
+   "topics": "science how it works physics biology explainer experiment lab discovery facts learn curious research",
+   "best_for": "science explainers, how-it-works"
+  },
+  "stealth-synth": {
+   "title": "Stealth Synth",
+   "genre": "dark synth",
+   "bpm": 96,
+   "energy": 3,
+   "mood": "sneaky, tense, controlled",
+   "topics": "secret stealth sneak hidden mystery night plan infiltrate danger quiet cautious thriller",
+   "best_for": "sneaking, secrets, tense planning"
+  },
+  "skate-punk-pop": {
+   "title": "Skate Pop",
+   "genre": "pop punk",
+   "bpm": 150,
+   "energy": 4,
+   "mood": "cheeky, fast, upbeat",
+   "topics": "youth skate sport extreme stunt tricks teen fun energy action outdoor adventure bike jump",
+   "best_for": "stunts, sports, youthful energy"
+  },
+  "racing-synthwave": {
+   "title": "Neon Racer",
+   "genre": "synthwave",
+   "bpm": 118,
+   "energy": 4,
+   "mood": "neon, retro, speedy",
+   "topics": "racing neon retro 80s drive night car highway speed arcade synth retrowave cruising",
+   "best_for": "cars, nights, retro speed"
+  },
+  "wildlife-trek": {
+   "title": "Wildlife Trek",
+   "genre": "world adventure",
+   "bpm": 100,
+   "energy": 3,
+   "mood": "wide, curious, warm",
+   "topics": "animals wildlife nature safari jungle zoo prehistoric dinosaur fossil planet earth species evolution",
+   "best_for": "animals, nature, prehistory"
+  },
+  "lofi-lobby": {
+   "title": "Lo-Fi Lobby",
+   "genre": "lofi hip-hop",
+   "bpm": 82,
+   "energy": 2,
+   "mood": "chilled, relaxed, cosy",
+   "topics": "calm study hotel relax chill lounge slow explain psychology memory sleep soft rain easy",
+   "best_for": "calm explainers, relaxed topics"
+  },
+  "future-funk-lounge": {
+   "title": "Future Funk Lounge",
+   "genre": "future funk",
+   "bpm": 114,
+   "energy": 3,
+   "mood": "glossy, groovy, happy",
+   "topics": "fashion style lifestyle shopping retro dance fun social culture trend glamour beauty vibe",
+   "best_for": "lifestyle, fashion, fun culture"
+  },
+  "drift-phonk": {
+   "title": "Drift Phonk",
+   "genre": "phonk",
+   "bpm": 132,
+   "energy": 5,
+   "mood": "gritty, aggressive, cool",
+   "topics": "drift car street racing underground fast tough dark gang tuning stunt crime night mafia",
+   "best_for": "cars, tough stories, dark fast facts"
+  },
+  "hero-trailer": {
+   "title": "Hero Trailer",
+   "genre": "cinematic trailer",
+   "bpm": 92,
+   "energy": 5,
+   "mood": "monumental, heroic, rising",
+   "topics": "epic history war empire space disaster legend hero extinction giant world biggest ancient",
+   "best_for": "huge scale stories, extinction, epic reveals"
+  },
+  "wonder-strings": {
+   "title": "Wonder Strings",
+   "genre": "cinematic strings",
+   "bpm": 70,
+   "energy": 2,
+   "mood": "awestruck, gentle, wide",
+   "topics": "space nature wonder ocean earth universe time life evolution beauty discovery planet sky",
+   "best_for": "wonder, nature, slow documentary tone"
+  },
+  "countdown-tension": {
+   "title": "Countdown Tension",
+   "genre": "thriller",
+   "bpm": 104,
+   "energy": 4,
+   "mood": "ticking, urgent, tight",
+   "topics": "countdown survival what if danger emergency deadline escape time race clock disaster threat",
+   "best_for": "what-if disasters, survival, deadlines"
+  },
+  "victory-fanfare": {
+   "title": "Victory Fanfare",
+   "genre": "uplifting pop",
+   "bpm": 120,
+   "energy": 4,
+   "mood": "triumphant, joyful, bright",
+   "topics": "success win achievement record victory growth improve motivation champion goal result happy ending",
+   "best_for": "wins, achievements, positive endings"
+  },
+  "night-drive-mellow": {
+   "title": "Night Drive Mellow",
+   "genre": "chill synth",
+   "bpm": 84,
+   "energy": 2,
+   "mood": "dreamy, smooth, reflective",
+   "topics": "night drive dream nostalgia memory reflection story calm city lights romance past mellow",
+   "best_for": "reflective stories, night city topics"
+  },
+  "cyber-grid": {
+   "title": "Cyber Grid",
+   "genre": "electro",
+   "bpm": 126,
+   "energy": 4,
+   "mood": "cold, techy, driving",
+   "topics": "ai technology robot cyber data internet hacking machine future software engineering digital code",
+   "best_for": "AI, tech, future, hacking"
+  },
+  "reggae-island": {
+   "title": "Island Skank",
+   "genre": "reggae pop",
+   "bpm": 92,
+   "energy": 3,
+   "mood": "laid-back, sunny, friendly",
+   "topics": "island beach caribbean laid back vacation friendly fun easy summer sea tourism holiday sunset",
+   "best_for": "beach, islands, easygoing stories"
+  },
+  "pixel-parade": {
+   "title": "Pixel Parade",
+   "genre": "8-bit pop",
+   "bpm": 124,
+   "energy": 3,
+   "mood": "cheerful, nostalgic, playful",
+   "topics": "kids game retro cartoon cute fun easy learning puzzle coding pixel friendly simple light",
+   "best_for": "playful beginner explainers, retro tech"
+  },
+  "sunset-strut": {
+   "title": "Sunset Strut",
+   "genre": "disco house",
+   "bpm": 120,
+   "energy": 4,
+   "mood": "glowing, confident, joyful",
+   "topics": "sunset golden evening dance music fashion celebration glam nightlife strut party city beach",
+   "best_for": "celebrations, glam, golden-hour topics"
+  }
+ }
+}

@@ -1,0 +1,77 @@
+﻿{
+    "duration":  30.248,
+    "lines":  [
+                  {
+                      "i":  0,
+                      "text":  "A pearl is what happens when an oyster has a really bad day.",
+                      "start":  0.3,
+                      "end":  3.366
+                  },
+                  {
+                      "i":  1,
+                      "text":  "It all starts with one tiny intruder, like a grain of sand,",
+                      "start":  3.466,
+                      "end":  6.602
+                  },
+                  {
+                      "i":  2,
+                      "text":  "that slips inside the shell.",
+                      "start":  6.702,
+                      "end":  8.2
+                  },
+                  {
+                      "i":  3,
+                      "text":  "The oyster usually can\u0027t get rid of it,",
+                      "start":  8.3,
+                      "end":  10.344
+                  },
+                  {
+                      "i":  4,
+                      "text":  "so it does something incredible.",
+                      "start":  10.444,
+                      "end":  12.11
+                  },
+                  {
+                      "i":  5,
+                      "text":  "It wraps the intruder in a shiny coat called nacre,",
+                      "start":  12.21,
+                      "end":  14.814
+                  },
+                  {
+                      "i":  6,
+                      "text":  "layer after layer, year after year,",
+                      "start":  14.914,
+                      "end":  16.874
+                  },
+                  {
+                      "i":  7,
+                      "text":  "until that annoying speck becomes a glowing pearl.",
+                      "start":  16.974,
+                      "end":  19.48
+                  },
+                  {
+                      "i":  8,
+                      "text":  "Today, most pearls are farmed,",
+                      "start":  19.58,
+                      "end":  21.302
+                  },
+                  {
+                      "i":  9,
+                      "text":  "where people plant the speck on purpose,",
+                      "start":  21.402,
+                      "end":  23.46
+                  },
+                  {
+                      "i":  10,
+                      "text":  "but the oyster still does every bit of the work.",
+                      "start":  23.56,
+                      "end":  26.038
+                  },
+                  {
+                      "i":  11,
+                      "text":  "Which means every pearl is a scar that turned into treasure.",
+                      "start":  26.138,
+                      "end":  29.148
+                  }
+              ]
+}

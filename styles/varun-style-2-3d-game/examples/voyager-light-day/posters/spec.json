@@ -1,0 +1,84 @@
+{
+  "out": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/voyager-light-day/renders/posters",
+  "logo": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/voyager-light-day/brand/the-yoda-labs-logo-square.png",
+  "stills": {
+    "probe": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/voyager-posters/review/p/t2.00.jpg",
+    "record": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/voyager-posters/review/p/t7.00.jpg",
+    "far": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/voyager-posters/review/p/t12.00.jpg",
+    "dark": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/voyager-posters/review/p/t17.00.jpg"
+  },
+  "items": [
+    {
+      "tpl": "ruler",
+      "still": "far",
+      "zoom": 1.25,
+      "fx": 0.52,
+      "fy": 0.28,
+      "ay": 0.27,
+      "marks": [
+        [
+          "SUNLIGHT TO YOU",
+          "8 MIN"
+        ],
+        [
+          "LIGHT TO VOYAGER 1",
+          "24 HOURS"
+        ]
+      ],
+      "big": "1 LIGHT-DAY",
+      "sub": "HOW FAR IS THAT?!"
+    },
+    {
+      "tpl": "glitch",
+      "still": "dark",
+      "zoom": 1.25,
+      "fx": 0.5,
+      "fy": 0.46,
+      "ay": 0.24,
+      "head": "14 NOV 2026",
+      "big": "WENT SILENT",
+      "lines": [
+        "science data: NONE",
+        "carrier signal: FAINT"
+      ]
+    },
+    {
+      "tpl": "postcard",
+      "still": "record",
+      "zoom": 1.05,
+      "fx": 0.5,
+      "fy": 0.47,
+      "ay": 0.24,
+      "big1": "A MESSAGE TO",
+      "big2": "ALIENS?",
+      "sub": "VOYAGER’S GOLDEN RECORD",
+      "stamp": "55<br>LANGUAGES"
+    },
+    {
+      "tpl": "notify",
+      "still": "probe",
+      "zoom": 1.2,
+      "fx": 0.48,
+      "fy": 0.46,
+      "ay": 0.23,
+      "app": "DEEP SPACE",
+      "title": "Command sent to Voyager 1",
+      "text": "Reply expected in about 2 days",
+      "big": "2 DAYS?!",
+      "sub": "FOR ONE ANSWER"
+    },
+    {
+      "tpl": "masthead",
+      "still": "probe",
+      "zoom": 1.15,
+      "fx": 0.47,
+      "fy": 0.44,
+      "ay": 0.4,
+      "mast": "VOYAGER",
+      "strap": "THE DEEP SPACE ISSUE",
+      "big": "26 BILLION KM",
+      "sub": "AWAY FROM YOU",
+      "stamp": "SINCE<br>1977"
+    }
+  ]
+}

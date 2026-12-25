@@ -1,0 +1,79 @@
+{
+  "title": "Voyager 1 Is One Light-Day Away",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1,
+  "gap": 0.2,
+  "music": "auto",
+  "sources": [
+    "NASA Science, 'Voyager 1: what is a light-day?': reached 18 Nov 2026, about 26 billion km",
+    "Space.com Voyager 1 facts: launched 1977, about 17 km/s (38,000 mph), interstellar space in 2012",
+    "Golden record: greetings in 55 languages (whereisvoyager1.com/golden-record, Wikipedia)",
+    "CNN 24 Nov 2026, heise, The Register: only the carrier signal since 14 Nov, no recovery reported up to 28 Nov; NASA investigating"
+  ],
+  "lines": [
+    {
+      "text": "This machine from nineteen seventy seven is now one light-day from Earth.",
+      "caps": "THIS MACHINE | FROM | NINETEEN SEVENTY SEVEN | IS NOW | ONE LIGHT-DAY | FROM EARTH"
+    },
+    {
+      "text": "That means light, the fastest thing there is, needs a full day to reach it.",
+      "caps": "THAT MEANS LIGHT | THE FASTEST THING | THERE IS | NEEDS A FULL DAY | TO REACH IT"
+    },
+    {
+      "text": "Sunlight reaches you in about eight minutes.",
+      "caps": "SUNLIGHT REACHES YOU | IN ABOUT | EIGHT MINUTES"
+    },
+    {
+      "text": "Voyager one is about twenty six billion kilometers out.",
+      "caps": "VOYAGER ONE | IS ABOUT | TWENTY SIX BILLION | KILOMETERS OUT"
+    },
+    {
+      "text": "It moves about seventeen kilometers every second.",
+      "caps": "IT MOVES ABOUT | SEVENTEEN KILOMETERS | EVERY SECOND"
+    },
+    {
+      "text": "In twenty twelve, it became the first spacecraft in interstellar space.",
+      "caps": "IN | TWENTY TWELVE | IT BECAME | THE FIRST SPACECRAFT | IN INTERSTELLAR SPACE"
+    },
+    {
+      "text": "It carries a golden record, with greetings in fifty five languages.",
+      "caps": "IT CARRIES | A GOLDEN RECORD | WITH GREETINGS | IN | FIFTY FIVE | LANGUAGES"
+    },
+    {
+      "text": "Send it a command, and the answer takes about two days.",
+      "caps": "SEND IT | A COMMAND | AND THE ANSWER | TAKES ABOUT | TWO DAYS"
+    },
+    {
+      "text": "Days before the milestone, its data went silent. A faint signal remains.",
+      "caps": "DAYS BEFORE | THE MILESTONE | ITS DATA | WENT SILENT | A FAINT SIGNAL | REMAINS"
+    },
+    {
+      "text": "NASA is hunting the fault, from one light-day away.",
+      "caps": "NASA IS HUNTING | THE FAULT | FROM ONE LIGHT-DAY | AWAY",
+      "gap": 0.3
+    }
+  ],
+  "thumb": {
+    "hooks": [
+      "1 LIGHT-DAY|AWAY!",
+      "VOYAGER|WENT SILENT?"
+    ],
+    "badge": "SPACE EXPLAINED ▶",
+    "frames": [
+      2,
+      12
+    ]
+  },
+  "capsMap": {
+    "NINETEEN SEVENTY SEVEN": "1977",
+    "EIGHT MINUTES": "8 MINUTES",
+    "VOYAGER ONE": "VOYAGER 1",
+    "TWENTY SIX BILLION": "26 BILLION",
+    "SEVENTEEN KILOMETERS": "17 KILOMETERS",
+    "TWENTY TWELVE": "2012",
+    "FIFTY FIVE": "55",
+    "TWO DAYS": "2 DAYS"
+  }
+}

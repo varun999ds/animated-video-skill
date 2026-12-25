@@ -1,0 +1,66 @@
+{
+  "title": "The Yoda Labs (channel intro)",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1,
+  "gap": 0.2,
+  "music": "cinematic",
+  "sources": [
+    "Channel intro: no factual claims beyond the sky being blue."
+  ],
+  "lines": [
+    {
+      "text": "Ever wondered how the world actually works?",
+      "caps": "EVER WONDERED | HOW THE WORLD | ACTUALLY WORKS?"
+    },
+    {
+      "text": "Why the sky is blue, how AI actually learns,",
+      "caps": "WHY THE SKY | IS BLUE | HOW AI | ACTUALLY LEARNS"
+    },
+    {
+      "text": "how your brain stores a memory,",
+      "caps": "HOW YOUR BRAIN | STORES A MEMORY"
+    },
+    {
+      "text": "or what really happened in ancient Rome?",
+      "caps": "OR WHAT REALLY | HAPPENED | IN ANCIENT ROME?"
+    },
+    {
+      "text": "Well, that's exactly what we explore here.",
+      "caps": "WELL, THAT'S EXACTLY | WHAT WE EXPLORE | HERE"
+    },
+    {
+      "text": "Every video takes one big question and pulls it apart",
+      "caps": "EVERY VIDEO | TAKES ONE BIG QUESTION | AND PULLS IT APART"
+    },
+    {
+      "text": "across science, technology, AI, history, the workings of the brain, memory, productivity, digital literacy, and more,",
+      "caps": "ACROSS SCIENCE, | TECHNOLOGY, | AI, | HISTORY, | THE WORKINGS | OF THE BRAIN, | MEMORY, | PRODUCTIVITY, | DIGITAL LITERACY | AND MORE"
+    },
+    {
+      "text": "Then we rebuild it into something simple, fast, and useful.",
+      "caps": "THEN WE REBUILD IT | SIMPLE, | FAST, | AND USEFUL"
+    },
+    {
+      "text": "Because here, curiosity isn't an accident, it's an experiment.",
+      "caps": "BECAUSE HERE | CURIOSITY | ISN'T AN ACCIDENT | IT'S AN EXPERIMENT"
+    },
+    {
+      "text": "This is The Yoda Labs, so hit follow, and stay curious.",
+      "caps": "THIS IS | THE YODA LABS | SO HIT FOLLOW | AND STAY CURIOUS",
+      "gap": 0.3
+    }
+  ],
+  "thumb": {
+    "hooks": [
+      "HOW THE WORLD|ACTUALLY|WORKS?",
+      "STAY|CURIOUS|?"
+    ],
+    "badge": "NEW CHANNEL ▶",
+    "frames": [
+      2,
+      30
+    ]
+  }
+}

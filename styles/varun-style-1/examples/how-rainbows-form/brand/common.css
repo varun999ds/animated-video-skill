@@ -1,0 +1,11 @@
+html,body{margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:'Arial Black',Impact,sans-serif;background:#000}
+.bg{position:absolute;inset:0;background-size:1080px 1920px}
+.ln{position:relative;display:table;margin:0 auto;line-height:.98;font-weight:900;text-transform:uppercase;white-space:nowrap}
+.ln>span{display:block}
+.o{-webkit-text-stroke:22px #1A0850;color:#1A0850;filter:drop-shadow(0 12px 0 #1A0850)}
+.f{position:absolute;left:0;top:0;right:0}
+.w{color:#fff}.y{color:#FFE14D}.r{color:#FF4B4B}
+.rb{background:linear-gradient(90deg,#ff3b3b,#ff9d1f 20%,#ffe14d 38%,#43e36b 56%,#2fb6ff 76%,#9a5bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hook{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%)}
+.pill{position:absolute;left:50%;transform:translateX(-50%) rotate(-2deg);padding:18px 54px;border-radius:70px;background:linear-gradient(90deg,#E8176B,#FF8A1F);border:8px solid #1A0850;box-shadow:0 10px 0 #1A0850;color:#fff;font-size:70px;white-space:nowrap;letter-spacing:3px}
+.logo{position:absolute;left:50%;transform:translateX(-50%);width:270px;filter:drop-shadow(0 8px 0 rgba(26,8,80,.9))}

@@ -1,0 +1,105 @@
+{
+  "title": "Could You Outrun A T. Rex",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "lead": 0.3,
+  "outro": 1,
+  "gap": 0.2,
+  "music": "chase-sequence",
+  "sources": [
+    "Sellers et al., PeerJ 2017 (University of Manchester): a musculoskeletal model put T. rex top speed near 12 mph, because faster running would put leg-bone stresses high enough to damage or break the bones",
+    "Hutchinson & Garcia, Nature 2002, and later studies: earlier biomechanical estimates ranged widely, roughly 11 to 34 mph, so the exact top speed is still debated",
+    "IAAF / World Athletics biomechanics report, Berlin 2009 (Graubner & Nixdorf): Usain Bolt reached a peak speed of 12.42 m/s, about 27.8 mph (44.7 km/h)"
+  ],
+  "lines": [
+    {
+      "text": "Movies show a T. rex chasing down a jeep. Reality is much slower.",
+      "caps": "MOVIES SHOW A T. REX | CHASING DOWN | A JEEP | REALITY IS | MUCH SLOWER"
+    },
+    {
+      "text": "One 2017 study estimated its top speed at about twelve miles an hour.",
+      "caps": "ONE 2017 STUDY | ESTIMATED ITS TOP SPEED | ABOUT TWELVE | MILES AN HOUR"
+    },
+    {
+      "text": "That huge body weighed several tons, and moving it fast is hard.",
+      "caps": "THAT HUGE BODY | WEIGHED SEVERAL TONS | AND MOVING IT | FAST IS HARD"
+    },
+    {
+      "text": "Running faster could put so much stress on its leg bones, they might break.",
+      "caps": "RUNNING FASTER COULD | STRESS ITS LEG BONES | SO MUCH | THEY MIGHT BREAK"
+    },
+    {
+      "text": "Meanwhile, sprinter Usain Bolt hit about twenty-eight miles an hour.",
+      "caps": "MEANWHILE | USAIN BOLT HIT | ABOUT TWENTY-EIGHT | MILES AN HOUR"
+    },
+    {
+      "text": "So a world-class sprinter would leave it in the dust.",
+      "caps": "SO A WORLD-CLASS | SPRINTER WOULD | LEAVE IT | IN THE DUST"
+    },
+    {
+      "text": "Other estimates ran higher, so scientists still debate the exact number.",
+      "caps": "OTHER ESTIMATES | RAN HIGHER | SO SCIENTISTS STILL | DEBATE IT"
+    },
+    {
+      "text": "Could you outrun a T. rex? Maybe. But don't test it.",
+      "caps": "COULD YOU OUTRUN | A T. REX? | MAYBE | BUT DON'T TEST IT",
+      "gap": 0.3
+    }
+  ],
+  "thumb": {
+    "hooks": [
+      "COULD YOU|OUTRUN|A T. REX?",
+      "T. REX TOP SPEED|ONLY 12 MPH?"
+    ],
+    "badge": "THE SCIENCE ▶",
+    "frames": [
+      28.3,
+      10.1
+    ],
+    "hot": [
+      {
+        "frame": 10.1,
+        "hook": "COULD YOU|OUTRUN THIS?",
+        "focus": [
+          760,
+          880,
+          1.5
+        ],
+        "target": [
+          540,
+          640
+        ],
+        "ring": [
+          560,
+          640,
+          360
+        ],
+        "arrow": [
+          170,
+          520,
+          20,
+          1.1
+        ],
+        "emoji": "😨",
+        "emojiPos": [
+          905,
+          290
+        ]
+      },
+      {
+        "frame": 21.5,
+        "hook": "WHO WINS|THE RACE?",
+        "focus": [
+          470,
+          1030,
+          1.9
+        ],
+        "target": [
+          540,
+          520
+        ],
+        "html": "<div class=ring style=\"left:230px;top:420px;width:348px;height:348px;border-color:#FF2D2D;box-shadow:0 0 0 6px #fff,0 0 50px 12px #FF2D2D\"></div><div class=ring style=\"left:510px;top:290px;width:268px;height:268px;border-color:#27E070;box-shadow:0 0 0 6px #fff,0 0 50px 12px #27E070\"></div><div class=tag style=\"left:60px;top:250px;background:#E8173B\">T. REX 12</div><div class=tag style=\"left:560px;top:170px;background:#16B85A\">BOLT 28</div><div style=\"position:absolute;left:470px;top:380px;width:120px;height:120px;border-radius:50%;background:#FFE14D;border:8px solid #fff;box-shadow:0 8px 0 #1A0850;font:900 56px/104px Arial Black;color:#E8176B;text-align:center\">VS</div>"
+      }
+    ]
+  }
+}

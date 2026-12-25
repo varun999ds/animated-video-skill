@@ -5,7 +5,7 @@
 set -u
 ok=1; say() { printf '%-12s %s\n' "$1" "$2"; }
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
-SKILL="$(cd "$(dirname "$0")/.." && pwd)"; FH="${FACELESS_HOME:-$HOME/.animated-video-skill}"; VENV="$FH/venv"
+SKILL="$(cd "$(dirname "$0")/.." && pwd)"; source "$SKILL/scripts/winpath.sh"; FH="${FACELESS_HOME:-$HOME/.animated-video-skill}"; VENV="$FH/venv"
 NODE_V=$(node -v 2>/dev/null | sed 's/v//' | cut -d. -f1)
 if [ -n "$NODE_V" ] && [ "$NODE_V" -ge 22 ]; then say node "ok ($(node -v))"; else say node "MISSING or too old: need Node.js 22+ (nodejs.org, or: brew install node)"; ok=0; fi
 if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null; then say ffmpeg ok; else say ffmpeg "MISSING (brew install ffmpeg · winget install ffmpeg · sudo apt install ffmpeg)"; ok=0; fi

@@ -1,5 +1,6 @@
 #!/bin/bash
 # Runs Python from the skill's private environment (~/.animated-video-skill/venv), or the system python3 before setup.
+source "$(dirname "$0")/projects.sh"; deny_old "$PWD" "$@"   # never write in the protected folder
 FH="${FACELESS_HOME:-$HOME/.animated-video-skill}"
 for p in "$FH/venv/bin/python" "$FH/venv/Scripts/python.exe"; do [ -x "$p" ] && exec "$p" "$@"; done
 command -v python3 >/dev/null && python3 -c "" 2>/dev/null && exec python3 "$@"
