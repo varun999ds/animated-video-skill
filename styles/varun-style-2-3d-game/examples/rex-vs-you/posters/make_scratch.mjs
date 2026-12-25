@@ -1,7 +1,7 @@
 // Hand-designed clickbait thumbnails for the T. rex video, built from scratch on dramatic hero stills (review/p/t2.00.jpg = roar close-up, t7.00.jpg = rex chasing a runner).
 import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import { pathToFileURL } from 'node:url';
 const P = process.cwd(), OUT = 'C:/Users/varun/AppData/Local/Temp/animated-video-skill/rex-vs-you/renders', TD = path.join(P, 'scratch'); fs.mkdirSync(TD, { recursive: true });
-const L = (f) => pathToFileURL(path.resolve(f)).href, ROAR = L('review/p/t2.00.jpg'), CHASE = L('review/p/t7.00.jpg'), LOGO = L('brand/the-yoda-labs-logo-square.png');
+const L = (f) => pathToFileURL(path.resolve(f)).href, ROAR = L('review/p/t2.00.jpg'), CHASE = L('review/p/t7.00.jpg'), LOGO = L('brand/ved-labs-logo-square.png');
 const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe'].find((p) => fs.existsSync(p));
 const base = `html,body{margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;background:#12063A;font-family:'Arial Black',Impact,sans-serif}
 .i{position:absolute;inset:0;background-repeat:no-repeat}.o{position:absolute}

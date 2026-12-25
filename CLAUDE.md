@@ -30,7 +30,8 @@ bash scripts/make_video.sh <project> --sheet-only   # check the contact sheet, t
 ## Where things go
 - Working projects: `%LOCALAPPDATA%\Temp\animated-video-skill\<name>` (temporary, Windows has emptied them before).
 - Finished videos: `..\output\<DDMonYYYY>-<name>\{video,thumbnails}` (beside this repo), by `export.sh`.
-- Channel art: `..\brand\yoda-tales\`.
+- Channel: **Ved Labs**. Brand rules and art: [`..\brand\BRAND.md`](../brand/BRAND.md). The skill's copy of the logos is
+  `templates/brand/` (made by `..\brand\kit\render.sh`).
 
 ## Rules
 - Never save, change or delete anything in `~/animated-video-skill` (old projects, read only).
@@ -44,7 +45,7 @@ bash scripts/make_video.sh <project> --sheet-only   # check the contact sheet, t
 ## Status (2026-12-25)
 - Remote: `github.com/varun999ds/animated-video-skill` (**public**), branch `main`.
 - Moon video: unfinished, and its Temp files are gone (script kept in [docs/videos.md](docs/videos.md)).
-- Open: pick a 3D style and first topic for the thriller channel.
+- Open: episode one of the Ved contests awaits "Build it?"; Ved's voice not yet approved by ear.
 
 ## More
 [docs/architecture.md](docs/architecture.md) · [docs/decisions.md](docs/decisions.md) · [docs/videos.md](docs/videos.md)

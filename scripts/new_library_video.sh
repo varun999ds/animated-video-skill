@@ -16,9 +16,9 @@ cp -R "$SKILL/templates/library-film/." "$DST/"
 find "$DST/kits" -type f ! -name "$STYLE.js" -delete 2>/dev/null || true
 echo "$STYLE" > "$DST/.library-style"
 cp "$SKILL/library/styles/$STYLE/STYLE.md" "$DST/STYLE.md"      # read this copy: nothing under library/ needs opening
-# the channel logo from the most recent project that has one
-LOGO="$(ls -t "$PROJECTS"/*/brand/*square*.png "$OLD_PROJECTS"/*/brand/*square*.png 2>/dev/null | head -1 || true)"   # the old folder is only read
-[[ -n "$LOGO" ]] && cp "$LOGO" "$DST/brand/"
+# the channel logo
+LOGO="$SKILL/templates/brand/ved-labs-logo-square.png"
+[[ -f "$LOGO" ]] && { mkdir -p "$DST/brand"; cp "$LOGO" "$DST/brand/"; }
 echo "$DST"
 echo "style notes: $DST/STYLE.md   kit: $([[ -d $DST/kits ]] && echo "kits/$STYLE.js" || echo none)"
 echo "write script.json + film.js only, then: voice.py, words.py, review.sh, build.sh"

@@ -95,4 +95,4 @@ Eight layouts on dramatic hero stills: `sticker`, `alarm`, `callout`, `breaking`
 - Space looks: `aperture: 0`, bloom 0.55; large white or gold surfaces facing the key light need bloom 0.1-0.3 and exposure 0.7-0.85 or they burn out.
 - Captions: caption chunk word counts must match the spoken words. `script.capsMap` shows digits for number words (`{"TWENTY SIX BILLION": "26 BILLION"}`).
 - Five more poster layouts in `thumbs/make_posters.mjs`: `ruler` (distance scale), `glitch` (red terminal), `postcard` (airmail card), `notify` (phone notification), `masthead` (magazine cover).
-  The logo in a spec must be a PNG that exists (the brand folder ships `the-yoda-labs-logo-square.png`); open the sheet to check it rendered.
+  The logo in a spec must be a PNG that exists (`new_video.sh` puts `brand/ved-labs-logo-square.png` in the project, from `templates/brand/`); open the sheet to check it rendered.

@@ -1,15 +1,20 @@
-# Videos and channels
+# Videos and channel
 
-## Channels
-- **The Yoda Tales**: thriller stories. Profile (1080x1080) and banner (2560x1440), SVG sources, in
-  `..\brand\yoda-tales\`. Original hooded character, deliberately not Yoda's likeness (copyright). Tagline:
-  "Stories you shouldn't hear alone." Suggested style: Night File 3D.
-- **The Yoda Labs**: name used on the VarunStyle1 intro sign (earlier explainer videos).
+## Channel
+- **Ved Labs** (the one channel; name and handle availability unchecked). Brand: `..\brand\BRAND.md`.
+- **Contest series** (chosen 2026-12-25, "contests with Ved"):
+  3D physics contests with a winner unknown until the end; Ved (boy scientist with glasses) bets and usually loses; one adult
+  narrator; 25-35 s; real physics, simulations labelled; general audience, not made for kids. Replaces the earlier
+  Ved + radio-Dad story format (Jupiter script dropped: gives away the answer, needs acting, repeats itself).
+  Test: 12 Shorts in 3-4 weeks, judged at day 14. Keep: 2+ pass 10K and median stayed-to-watch 70%+. Kill: median under 1.5K,
+  none over 10K, stayed-to-watch under 60%. Episode one: steel ball vs frozen soup vs runny soup down a ramp (plan awaiting
+  "Build it?"). Ved's model: `..\brand\character\` (`ved.js` + `head.js`; `bash render.sh` redraws the sheet). Voice samples and `make_voice.py`: `..\brand\voice\` (top picks narrator-1, ved-1; not yet approved by ear).
 
 ## Videos made (exported to `..\output\`)
+A log: on 2026-12-25 renders with the previous branding were removed; only the 2-5 Dec ones remain in `..\output\`.
 | date | slug |
 |---|---|
-| 17 Nov 2026 | curious-by-design (channel intro) |
+| 17 Nov 2026 | channel-intro (channel intro) |
 | 18 Nov 2026 | how-a-pearl-is-born, how-rainbows-form, rex-vs-you, why-goosebumps, why-hair-turns-grey |
 | 19 Nov 2026 | gta6-making |
 | 21 Nov 2026 | finger-crack |
@@ -21,7 +26,7 @@
 | 3 Dec 2026 | black-hole-solar-system, falling-lift, sinking-car |
 | 5 Dec 2026 | why-child-sick-often (Deep Dive 3D) |
 
-Rebuildable from the repo (script and shots are in `styles/*/examples/`): curious-by-design, how-a-pearl-is-born,
+Rebuildable from the repo (script and shots are in `styles/*/examples/`): channel-intro, how-a-pearl-is-born,
 how-rainbows-form, why-hair-turns-grey, why-the-sky-is-blue, rex-vs-you, why-goosebumps, gta6-making,
 voyager-light-day, finger-crack. The others had their sources only in Temp, which has been emptied.
 

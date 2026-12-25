@@ -20,5 +20,8 @@ deny_old "$DST"
 mkdir -p "$PARENT"; cp -R "$SRC" "$DST"; mkdir -p "$DST/renders" "$DST/review"
 rm -f "$DST/data/narration.wav" "$DST/data/mix.wav"
 echo "$STYLE" > "$DST/.style"
+LOGO="$SKILL/templates/brand/ved-labs-logo-square.png"   # channel logo, never overwrites the project's own
+if [ -f "$LOGO" ]; then mkdir -p "$DST/brand"; [ -e "$DST/brand/${LOGO##*/}" ] || cp "$LOGO" "$DST/brand/"; fi
+[ -f "$SKILL/templates/brand/watermark.png" ] && [ ! -e "$DST/brand/watermark.png" ] && cp "$SKILL/templates/brand/watermark.png" "$DST/brand/" || true
 echo "$DST"
 echo "style: $STYLE. Read $SKILL/styles/$STYLE/STYLE.md, then rewrite script.json + src/shots.js"

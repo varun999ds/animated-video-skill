@@ -20,7 +20,7 @@ line, placed with `cut(i)` and `Wd('word', line)`), `src/core/` (engine and kit)
 | `~/.claude/skills/animated-video-skill/` | installed copy (plus `library/.venv`) |
 | `~/.claude/skills/create-video-style/` | from `references/create-video-style.SKILL.md` |
 | `~/.animated-video-skill/venv` | Python venv, voice and Whisper models |
-| `..\output\`, `..\brand\`, `..\archive\` | exported videos (override with `ANIMATED_VIDEO_OUTPUT`), channel art, reference files |
+| `..\output\`, `..\brand\` | exported videos (override with `ANIMATED_VIDEO_OUTPUT`), brand kit and channel art |
 
 The output path `C:/Varun/Claude/Animated Video Skill/output` is hardcoded in `scripts/export.sh` and written in
 `SKILL.md`, `references/CONTEXT.md`, `UNIVERSAL_STANDARDS.md` and `create-video-style.SKILL.md`: moving the output

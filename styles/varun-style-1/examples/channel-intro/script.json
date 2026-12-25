@@ -1,5 +1,5 @@
 {
-  "title": "The Yoda Labs (channel intro)",
+  "title": "Ved Labs (channel intro)",
   "voice": "af_heart",
   "speed": 1.08,
   "lead": 0.3,
@@ -47,8 +47,8 @@
       "caps": "BECAUSE HERE | CURIOSITY | ISN'T AN ACCIDENT | IT'S AN EXPERIMENT"
     },
     {
-      "text": "This is The Yoda Labs, so hit follow, and stay curious.",
-      "caps": "THIS IS | THE YODA LABS | SO HIT FOLLOW | AND STAY CURIOUS",
+      "text": "This is Ved Labs, so hit follow, and stay curious.",
+      "caps": "THIS IS | VED LABS | SO HIT FOLLOW | AND STAY CURIOUS",
       "gap": 0.3
     }
   ],

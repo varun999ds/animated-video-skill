@@ -1,4 +1,4 @@
-// THE YODA LABS (channel intro, VarunStyle1): rooftop presenter, sky, neural net, brain, Rome, exploding cube,
+// VED LABS (channel intro, VarunStyle1): rooftop presenter, sky, neural net, brain, Rome, exploding cube,
 // topic carousel, reassembly with POV hands, blueprint bulb, follow button. Every shot moves the camera.
 import * as THREE from 'three';
 import { ctx, clamp, lerp, seg, eo, eio, eob } from './core/lib.js';
@@ -129,7 +129,7 @@ export function buildShots(E) {
     } });
     cue(st, 'whoosh', { gain: 0.5 }); cue(Wd('accident', 8), 'tock', { gain: 0.6 }); cue(Wd('experiment', 8), 'sparkle', { gain: 1.0 }); }
 
-  // ── 09 · "This is The Yoda Labs, so hit follow, and stay curious.": host, sign, follow button ──
+  // ── 09 · "This is Ved Labs, so hit follow, and stay curious.": host, sign, follow button ──
   { const st = cut(9);
     add({ id: 'S09', at: st, note: 'host points at the viewer in front of the lit sign; a FOLLOW button gets tapped', draw(lt, d, t, blit) {
       const k = eo(clamp(lt / d)); R.globe.visible = false; R.sign.position.set(0, 0, -8); R.sign.scale.setScalar(1.0); R.sign.rotation.y = 0; host.at(0, 0, 0); R.rim.material.emissiveIntensity = 1.8 + Math.sin(t * 4) * 0.8;

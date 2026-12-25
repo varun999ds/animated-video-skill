@@ -1,4 +1,4 @@
-// "Curious By Design" kit (VarunStyle1): rooftop, glowing studio (neural net, brain, exploding cube, icon carousel, blueprint bulb),
+// "Ved Labs" kit (VarunStyle1): rooftop, glowing studio (neural net, brain, exploding cube, icon carousel, blueprint bulb),
 // Roman ruins. Each builder returns { scene, sun, update(t), ... }. Everything is procedural; no images.
 import * as THREE from 'three';
 import { lightRig } from './engine.js';
@@ -31,8 +31,8 @@ const archTex = () => cv(256, 512, (c, w, h) => {
 const signTex = () => cv(1024, 640, (c, w, h) => {
   const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#4A12C8'); g.addColorStop(1, '#C21CD8'); c.fillStyle = g; c.fillRect(0, 0, w, h);
   c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
-  c.font = '900 190px Inter'; c.lineWidth = 16; c.strokeStyle = '#1A0850'; c.strokeText('CURIOUS', w / 2, 210); c.fillStyle = '#FFFFFF'; c.fillText('CURIOUS', w / 2, 210);
-  c.font = '900 150px Inter'; c.strokeText('BY DESIGN', w / 2, 400); c.fillStyle = '#FFE14D'; c.fillText('BY DESIGN', w / 2, 400);
+  c.font = '900 210px Inter'; c.lineWidth = 16; c.strokeStyle = '#13122E'; c.strokeText('VED', w / 2, 200); c.fillStyle = '#FFFFFF'; c.fillText('VED', w / 2, 200);
+  c.font = '900 200px Inter'; c.strokeText('LABS', w / 2, 400); c.fillStyle = '#FFE14D'; c.fillText('LABS', w / 2, 400);
   c.strokeStyle = '#FFE14D'; c.lineWidth = 8; c.setLineDash([22, 14]); c.strokeRect(34, 34, w - 68, h - 68); c.setLineDash([]);
   c.fillStyle = '#FFFFFF'; c.font = '900 60px Inter'; c.fillText('? ? ?', w / 2, 560);
 });
@@ -42,7 +42,7 @@ const blueprintTex = () => cv(1024, 1024, (c, w, h) => {
   c.strokeStyle = 'rgba(255,255,255,0.22)'; c.lineWidth = 2; for (let i = 0; i <= w; i += 64) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, h); c.stroke(); c.beginPath(); c.moveTo(0, i); c.lineTo(w, i); c.stroke(); }
   c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 4; c.setLineDash([14, 10]); c.beginPath(); c.arc(w / 2, h * 0.42, 250, 0, 7); c.stroke(); c.beginPath(); c.arc(w / 2, h * 0.42, 340, 0, 7); c.stroke(); c.setLineDash([]);
   c.beginPath(); c.moveTo(w / 2 - 420, h * 0.42); c.lineTo(w / 2 + 420, h * 0.42); c.moveTo(w / 2, h * 0.42 - 420); c.lineTo(w / 2, h * 0.42 + 420); c.stroke();
-  c.fillStyle = 'rgba(255,255,255,0.85)'; c.font = '700 34px Inter'; c.fillText('FIG. 1', 70, 80); c.fillText('IDEA = CURIOSITY + DESIGN', 70, h - 70);
+  c.fillStyle = 'rgba(255,255,255,0.85)'; c.font = '700 34px Inter'; c.fillText('FIG. 1', 70, 80); c.fillText('IDEA = CURIOSITY + EXPERIMENT', 70, h - 70);
 });
 
 // ── ROOFTOP at golden hour: skyline, parapet, floating globe, glowing channel sign ──

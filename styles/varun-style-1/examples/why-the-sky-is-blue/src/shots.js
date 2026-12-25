@@ -50,9 +50,9 @@ export function buildShots(E) {
   host.at(0.5, 0, 0); R.scene.add(host.group);
   const speak = (t) => 0.5 + 0.5 * Math.sin(t * 13), FACE = V3(0.3, 1.6, 4);
   const hostShot = (t, o = {}, look = FACE) => { host.group.visible = true; host.lookAt(look); host.set({ t, talk: speak(t), ...o }); };
-  // the channel sign (THE YODA / LABS) with the topic as a small line at the bottom
+  // the channel sign (VED / LABS) with the topic as a small line at the bottom
   { const c = document.createElement('canvas'); c.width = 1024; c.height = 640; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 1024, 640); gr.addColorStop(0, '#4A12C8'); gr.addColorStop(1, '#C21CD8'); g.fillStyle = gr; g.fillRect(0, 0, 1024, 640);
-    g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.font = '900 150px Inter'; g.lineWidth = 16; g.strokeStyle = '#1A0850'; g.strokeText('THE YODA', 512, 210); g.fillStyle = '#FFFFFF'; g.fillText('THE YODA', 512, 210);
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.font = '900 210px Inter'; g.lineWidth = 16; g.strokeStyle = '#13122E'; g.strokeText('VED', 512, 200); g.fillStyle = '#FFFFFF'; g.fillText('VED', 512, 200);
     g.font = '900 200px Inter'; g.strokeText('LABS', 512, 400); g.fillStyle = '#FFE14D'; g.fillText('LABS', 512, 400); g.strokeStyle = '#FFE14D'; g.lineWidth = 8; g.setLineDash([22, 14]); g.strokeRect(34, 34, 956, 572); g.setLineDash([]);
     g.fillStyle = '#FFFFFF'; g.font = '900 56px Inter'; g.fillText('WHY THE SKY IS BLUE?', 512, 550); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; R.panel.material.map = tx; R.panel.material.needsUpdate = true; }
   R.globe.visible = false;

@@ -77,26 +77,26 @@ Framing:
 Show a talking host waist-up (camera 3-4 m, fov 40, look at y about 1.55) so the face, lashes, glasses and hoodie detail read; keep a full-body shot
 only for the opening. Put a lit sign or hero prop behind at z -4, y +0.5. Music choice per topic: `references/MUSIC.md`.
 
-## 7. FINAL FRAMING STANDARD (mandatory for every VarunStyle1 video; set by the owner on 2026-11-17 from the finished "The Yoda Labs" intro)
+## 7. FINAL FRAMING STANDARD (mandatory for every VarunStyle1 video; set by the owner on 2026-11-17 from the finished channel intro)
 **Keep the camera FAR.** The whole subject, and every title, sign or logo, must be completely visible with air around it. If anything is clipped, pull back.
 - **Host shots** (presenter on a set): camera 3.6-4.3 m from the host, fov 42, look-at y about 1.55, host's whole upper body and the full sign behind them in frame. Never closer than 3.4 m.
 - **Opening/crane shot**: start high and far (camera about y 5, z 7), then glide down; sign x -0.9, z -10, scale 1.3 so nothing overlaps; floating props (globe) sit to the side (x 1.35), never over the sign text.
-- **Sign/title board**: scale 1.0 at z -8 behind the host (1.3 at z -10 in the opening); text two lines max (e.g. THE YODA / LABS), never touching the frame edge.
+- **Sign/title board**: scale 1.0 at z -8 behind the host (1.3 at z -10 in the opening); text two lines max (e.g. VED / LABS), never touching the frame edge.
 - **Hero-object shots** (studio kit: neural net, brain, cube, icon ring, bulb): camera 5.4-11.6 m away, fov 40-46, the whole object plus margin visible. Close-ups only for a deliberate 0.5 s detail beat, never as the default.
 - **Never** crop a person at the head or hands, and never let a prop cover a sign. Hands for POV shots are the only thing allowed near the camera.
 - **QA gate before rendering the full video**: run `bash scripts/make_video.sh <project> --sheet-only`, then check `review/all.jpg` for every shot against the rules above. After rendering, pull frames from the MP4 itself (`ffmpeg -ss T -i renders/x.mp4 -frames:v 1`) at the opening, mid and last shots and look at them. Report what was and was not verified.
-- Reference implementation: `examples/curious-by-design/src/shots.js` (S00, S04, S09 are the host framing to copy).
+- Reference implementation: `examples/channel-intro/src/shots.js` (S00, S04, S09 are the host framing to copy).
 
 ## 8. Channel branding kit (do this whenever the video is a channel intro, or when asked)
-- Logo wide 1200x480 and square 1080x1080, transparent PNG, made from `examples/curious-by-design/brand/logo.html` / `logo_square.html` (flask icon + stacked name, yellow `#FFE14D` second word, ink outline `#1A0850`). Render with headless Chrome: `chrome --headless=new --default-background-color=00000000 --window-size=W,H --screenshot=out.png file:///...` (use `--allow-file-access-from-files` when the page loads images).
-- Thumbnail 1080x1920 from `brand/thumb.html`: grab a clean frame of the finished MP4 as `bg.png`, big hook headline (white + yellow, max 3 lines, must not overlap the sign), a "NEW CHANNEL" band that covers the baked-in caption, and the square logo at the bottom. Check the PNG for clipping before showing it.
+- Channel logos (do not redraw them per video): `templates/brand/ved-labs-logo.png` (wide), `templates/brand/ved-labs-logo-square.png` (square) and `templates/brand/watermark.png` in the skill folder. Second word is yellow `#FFE14D`.
+- Thumbnail 1080x1920 from `examples/channel-intro/brand/thumb.html` (copy it into the project `brand/`): grab a clean frame of the finished MP4 as `bg.png`, big hook headline (white + yellow, max 3 lines, must not overlap the sign), a "NEW CHANNEL" band that covers the baked-in caption, and the square logo at the bottom. Check the PNG for clipping before showing it.
 - Never leave the old name anywhere: when renaming, grep `script.json`, `src/shots.js`, `src/core/intro.js` for the old words, and retime any shot that keys on a removed spoken word (`Wd('word', line)` throws "word not found").
 
 ## 9. DELIVERABLES: 5 thumbnails + watermark on EVERY generated video (owner rule, updated 2026-11-28: five, all different)
 **Current thumbnail rule (2026-11-28): `references/THUMBNAILS.md` is the default and replaces the older thumbnail notes and kits in this file; use those only if the owner asks for them.**
 - `scripts/make_video.sh` now does both automatically after the render: `scripts/make_thumbs.mjs` (offline, headless Chrome + ffmpeg) writes `renders/thumbnail_1..5.png` (1080x1920 only), then `scripts/watermark.sh` stamps a small logo (130 px, 70% opacity) at the bottom-RIGHT of the MP4 inside the Reels/Shorts safe zone (150 px from the right, 360 px from the bottom).
 - Per video, add to `script.json`: `"thumb": { "hooks": ["HOOK LINE ONE|LINE TWO|LINE THREE", "SECOND HOOK|IN 2-3 LINES"], "badge": "NEW CHANNEL ▶", "frames": [t1, t2] }`: two DIFFERENT catchy hooks (max 3 lines, ALL CAPS, <= 3 short words per line) and two clean frame times where the hero is visible (the hook text must not cover it; avoid frames where a baked-in caption collides with the hook).
-- Logo: put `brand/logo_square.png` (and optionally `brand/watermark.png`) in the project. Without any logo the watermark falls back to a text badge of the title. Make the logo from `examples/curious-by-design/brand/logo_square.html`.
+- Logo: `new_video.sh` puts `brand/ved-labs-logo-square.png` in the project (optionally add `brand/watermark.png`). With no logo in `brand/`, the watermark uses `templates/brand/watermark.png`.
 - Thumbnails are taken from the CLEAN render (before the watermark), the watermark is applied last. `watermark.sh` is not idempotent: run it once per render (re-render first if you need to change it).
 - After building, LOOK at all 5 thumbnails and a frame of the watermarked MP4 (`ffmpeg -ss 20 -i renders/x.mp4 -frames:v 1`) before reporting; report the PNG paths.
 - Standalone re-run: `node scripts/make_thumbs.mjs <project>` and `bash scripts/watermark.sh <project>` (watermark only on a clean render).
@@ -112,7 +112,7 @@ Default `"music": "auto"`; every pick comes from `styles/varun-style-1/music/cat
 - Checklist before reporting: `ffprobe` shows `yuv420p`, 1080x1920, 30 fps, aac 48000 and duration <= 45 s; thumbnails opened.
 
 ## 12. Premium thumbnail pattern (owner asked for "better thumbnails", 2026-11-18)
-The generic `make_thumbs.mjs` layouts are the automatic baseline. For a hero video, hand-build two stronger thumbnails from `examples/how-rainbows-form/brand/` (`a.html`, `b.html`, `common.css`, plus the two example PNGs):
+The generic `make_thumbs.mjs` layouts are the automatic baseline. For a hero video, hand-build two stronger thumbnails from `examples/how-rainbows-form/brand/` (`a.html`, `b.html`, `common.css`; `new_video.sh` puts the logo in the project `brand/`):
 - **Clean frames, no baked captions**: `QS='&nocap=1' node tools/capture.mjs frames review/nc "t1,t2"` (the page flag `?nocap=1` hides captions; `make_thumbs.mjs` now does this automatically and falls back to MP4 frames). Pick the most striking, simplest frames (full-circle rainbow, glowing prism), not the opening shot.
 - **Hook = curiosity gap in 3 stacked lines** centred in y 740-1180 (SAFE-CENTRE rule): small white line, a HUGE hero word with a rainbow/brand gradient fill (outline layer + gradient layer stacked), a yellow payoff word. Examples: "YOU'VE SEEN / RAINBOWS / WRONG", "LIGHT GETS / TRICKED / BY A RAINDROP". Never a claim that is false ("rainbows aren't real").
 - Extras (all outside the hook): one "?!" or sparkle sticker beside a short line, a pill badge below ("THEY'RE FULL CIRCLES ▶", "RAINDROP SCIENCE ▶"), gold frame on variant 2, logo above the hook. Light dark-radial shade only behind the text so the scene stays vivid. The two thumbnails must use different frames, hooks and layouts.
@@ -121,6 +121,6 @@ The generic `make_thumbs.mjs` layouts are the automatic baseline. For a hero vid
 ## 13. PUNCH + RAINBOW PALETTE (owner rule, 2026-11-18, from "Why Hair Turns Grey" feedback; applies to every VarunStyle1 video)
 - **Colour = the rainbow video**: grade `sat 1.38-1.4`; backgrounds are electric blue to violet to hot magenta with soft spectrum light-streaks (never flat pink or grey); where a sky is visible it is bright blue with a full 7-band rainbow arc (red, orange, yellow, green, cyan, blue, violet); one hot accent per shot (orange pigment cells, yellow stem cells, red sparks); meters and bars fill with the 6-stop rainbow gradient. Reference: `examples/why-hair-turns-grey/src/core/follicle.js` (`tissueTex`) and the `meter()` in its `shots.js`.
 - **Punch on every cut (automatic via the `add` wrapper in `examples/why-hair-turns-grey/src/shots.js`, copy it)**: a 0.16 s white flash (55%), a rainbow sweep line travelling down the frame in 0.45 s, and a 0.3 s field-of-view pop (9% tighter, easing out). Still keep the camera FAR (section 7): the pop is only a beat. Every cut also gets a `whoosh` cue, key words get `ding`/`pop`/`sparkle`/`thud`.
-- **Topic videos use the CHANNEL SIGN**: on the rooftop the sign is the intro's sign (THE YODA / LABS, dashed yellow frame) with the topic as a small white line at the bottom ("WHY HAIR GOES GREY?"); never invent a different sign design. Host framing from section 7.
+- **Topic videos use the CHANNEL SIGN**: on the rooftop the sign is the intro's sign (VED / LABS, dashed yellow frame) with the topic as a small white line at the bottom ("WHY HAIR GOES GREY?"); never invent a different sign design. Host framing from section 7.
 - **Rhythm**: one idea per line, 2.5-4 s per shot, a label pill on the key word, a progress/meter overlay where a quantity changes.
 - Thumbnails stay safe-centre (section 11/12); for a hero video use the rainbow hero-word pattern.

@@ -1,6 +1,6 @@
 {
   "out": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/rex-vs-you/renders/posters",
-  "logo": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/rex-posters/brand/the-yoda-labs-logo-square.png",
+  "logo": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/rex-posters/brand/ved-labs-logo-square.png",
   "stills": { "chase": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/rex-posters/review/p/t7.00.jpg" },
   "items": [
     { "tpl": "breaking", "still": "chase", "zoom": 1.3, "fy": 0.4, "ay": 0.3, "label": "BREAKING", "headline": "T. REX CHASES<br>HUMAN", "sub": "COULD YOU SURVIVE?" },

@@ -11,3 +11,6 @@ Older dated notes and per-style pitfalls are in `references/HISTORY.md`.
   adapted for own films but not shared or sold, so it and `references/STYLE_INDEX.md` are gitignored.
 - 2026-12-25: repo context added (`CLAUDE.md`, `docs/`).
 - 2026-12-25: parent folder split into `output/`, `brand/`, `archive/`; the repo's own layout is unchanged.
+- 2026-12-25: channel renamed to Ved Labs, one channel only; previous brand art deleted; `..\brand\` is
+  `character/`, `voice/`, `kit/`, `export/`, and the skill ships its logos in `templates/brand/`.
+- 2026-12-25: `..\archive\` and old-brand renders removed (sent to the Recycle Bin).
