@@ -1,11 +1,11 @@
 {
-  "out": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/voyager-light-day/renders/posters",
-  "logo": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/voyager-light-day/brand/ved-labs-logo-square.png",
+  "out": "voyager-light-day/renders/posters",
+  "logo": "voyager-light-day/brand/ved-labs-logo-square.png",
   "stills": {
-    "probe": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/voyager-posters/review/p/t2.00.jpg",
-    "record": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/voyager-posters/review/p/t7.00.jpg",
-    "far": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/voyager-posters/review/p/t12.00.jpg",
-    "dark": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/voyager-posters/review/p/t17.00.jpg"
+    "probe": "voyager-posters/review/p/t2.00.jpg",
+    "record": "voyager-posters/review/p/t7.00.jpg",
+    "far": "voyager-posters/review/p/t12.00.jpg",
+    "dark": "voyager-posters/review/p/t17.00.jpg"
   },
   "items": [
     {

@@ -10,7 +10,7 @@ music, rendered to MP4. **Everything is code**: canvas drawing, headless Chrome 
 local Whisper word timing, numpy sound. No AI images or video, no API keys, no credits.
 `SKILL` = the folder this file is in. Projects live in `$PROJECTS/<short-name>/`.
 
-**Where working files go (owner rule):** `$PROJECTS` = `%LOCALAPPDATA%\Temp\animated-video-skill` (in Git Bash: `source "$SKILL/scripts/projects.sh"` sets it). NEVER save, change or delete anything in `C:\Users\varun\animated-video-skill` (`~/animated-video-skill`): reading old projects there is fine; to re-edit one, copy it to `$PROJECTS/<name>` and work on the copy (the scripts refuse the old folder). Temp can be cleaned by Windows, so export every finished video and say that working files are temporary.
+**Where working files go (owner rule):** `$PROJECTS` = `%LOCALAPPDATA%\Temp\animated-video-skill` (in Git Bash: `source "$SKILL/scripts/projects.sh"` sets it). NEVER save, change or delete anything in `~/animated-video-skill`: reading old projects there is fine; to re-edit one, copy it to `$PROJECTS/<name>` and work on the copy (the scripts refuse the old folder). Temp can be cleaned by Windows, so export every finished video and say that working files are temporary.
 
 
 **Two families, one set of rules.** Native styles (below): the full pipeline in this file. Library styles (99 more looks,
@@ -125,7 +125,7 @@ Fix, re-render the sheet, re-check. Tell the user what you caught and fixed.
 **5 thumbnails with every video** (UNIVERSAL_STANDARDS.md A5): write 5 different `thumb.hooks` and 5 `thumb.frames`; the plan screen lists the five hooks.
 Then draw them in `<project>/thumb/art.js` before the full build (`references/THUMBNAILS.md`).
 The sound is mastered to -14 LUFS by `scripts/master.sh`. If you render by hand, run watermark, `master.sh`, `qa.py`, `export.sh` in that order.
-Final files go to `C:\Varun\Claude\Animated Video Skill\output\<date>-<video-name>` (`<date>` = DDMonYYYY, e.g. `29Nov2026`, of the first export, saved in the project's `.created` file so later exports reuse the folder) with only two subfolders, `video` and `thumbnails` (`scripts/export.sh <project>`, run automatically by `make_video.sh`). **After replacing thumbnails or making posters, run `export.sh` again.** If you render by hand without `make_video.sh`, run it too. Report these delivery paths to the user. Working files stay in `$PROJECTS/<video-name>/`.
+Final files go to `output/<date>-<video-name>` beside the skill's source repo (`<date>` = DDMonYYYY, e.g. `29Nov2026`, of the first export, saved in the project's `.created` file so later exports reuse the folder) with only two subfolders, `video` and `thumbnails` (`scripts/export.sh <project>`, run automatically by `make_video.sh`). **After replacing thumbnails or making posters, run `export.sh` again.** If you render by hand without `make_video.sh`, run it too. Report these delivery paths to the user. Working files stay in `$PROJECTS/<video-name>/`.
 
 Open the MP4 for the user. Deliver ONE video file: never make a share copy or any other smaller or re-encoded duplicate (owner rule 2026-11-30), whatever its size. Also give: the best cover frame (`capture.mjs frames`), the title, a one-line caption, 2-3 accurate hashtags and the pinned comment (`references/ENGAGEMENT.md`).
 For own-recording mode, also give them the script with each line's timing to read against. Offer one round of precise changes

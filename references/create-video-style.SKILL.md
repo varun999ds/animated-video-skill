@@ -6,7 +6,7 @@ description: Create a NEW animated video style for the animated-video-skill from
 # create-video-style
 
 The code and context live in the `animated-video-skill` skill (`~/.claude/skills/animated-video-skill/`; the editable source is
-`C:\Varun\Claude\Animated Video Skill\AnimatedVideoSkill\`). **Read, in this order, and nothing else first:**
+the `AnimatedVideoSkill` repo clone). **Read, in this order, and nothing else first:**
 
 1. `animated-video-skill/references/CONTEXT.md`: machine setup (already done), fast path commands, 13 pitfalls.
 2. For a NEW style: `references/NEW_STYLE_PLAYBOOK.md`. For a VarunStyle1 video: `styles/varun-style-1/STYLE.md`
@@ -43,7 +43,7 @@ The code and context live in the `animated-video-skill` skill (`~/.claude/skills
 **Before the plan read `references/DIRECTING.md`; after the render read `renders/QA.txt` (loudness is mastered to -14 LUFS).**
 
 ## Delivery folder
-Final files go to `C:\Varun\Claude\Animated Video Skill\output\<date>-<video-name>` (`<date>` = DDMonYYYY, e.g. `29Nov2026`, of the first export, saved in the project's `.created` file so later exports reuse the folder) with only two subfolders, `video` and `thumbnails` (`scripts/export.sh <project>`, run automatically by `make_video.sh`). **After replacing thumbnails or making posters, run `export.sh` again.** If you render by hand without `make_video.sh`, run it too. Report these delivery paths to the user. Working files stay in `$PROJECTS/<video-name>/`. **Where working files go (owner rule):** `$PROJECTS` = `%LOCALAPPDATA%\Temp\animated-video-skill` (in Git Bash: `source "$SKILL/scripts/projects.sh"` sets it). NEVER save, change or delete anything in `C:\Users\varun\animated-video-skill` (`~/animated-video-skill`): reading old projects there is fine; to re-edit one, copy it to `$PROJECTS/<name>` and work on the copy (the scripts refuse the old folder). Temp can be cleaned by Windows, so export every finished video and say that working files are temporary.
+Final files go to `output/<date>-<video-name>` beside the skill's source repo (`<date>` = DDMonYYYY, e.g. `29Nov2026`, of the first export, saved in the project's `.created` file so later exports reuse the folder) with only two subfolders, `video` and `thumbnails` (`scripts/export.sh <project>`, run automatically by `make_video.sh`). **After replacing thumbnails or making posters, run `export.sh` again.** If you render by hand without `make_video.sh`, run it too. Report these delivery paths to the user. Working files stay in `$PROJECTS/<video-name>/`. **Where working files go (owner rule):** `$PROJECTS` = `%LOCALAPPDATA%\Temp\animated-video-skill` (in Git Bash: `source "$SKILL/scripts/projects.sh"` sets it). NEVER save, change or delete anything in `~/animated-video-skill`: reading old projects there is fine; to re-edit one, copy it to `$PROJECTS/<name>` and work on the copy (the scripts refuse the old folder). Temp can be cleaned by Windows, so export every finished video and say that working files are temporary.
 
 ## Making a new style
 Every new style INHERITS `references/UNIVERSAL_STANDARDS.md` (platform file for Reels + Shorts, far camera, watermark, 5 centred 9:16 thumbnails, offline music library of ~30 tracks based on current trends): playbook sections 3b and 3c, and `scripts/lint_style.sh <style>` must pass before you report.

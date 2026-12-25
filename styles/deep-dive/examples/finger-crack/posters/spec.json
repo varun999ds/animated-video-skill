@@ -1,10 +1,10 @@
 {
- "out": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/finger-crack/renders/posters",
- "logo": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/finger-crack/brand/ved-labs-logo-square.png",
+ "out": "finger-crack/renders/posters",
+ "logo": "finger-crack/brand/ved-labs-logo-square.png",
  "stills": {
-  "macro": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/finger-posters/review/p/t2.00.jpg",
-  "hand": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/finger-posters/review/p/t7.00.jpg",
-  "man": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/finger-posters/review/p/t12.00.jpg"
+  "macro": "finger-posters/review/p/t2.00.jpg",
+  "hand": "finger-posters/review/p/t7.00.jpg",
+  "man": "finger-posters/review/p/t12.00.jpg"
  },
  "items": [
   {

@@ -1,10 +1,10 @@
 {
- "out": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/gta6-making/renders/posters",
- "logo": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/gta6-making/brand/ved-labs-logo-square.png",
+ "out": "gta6-making/renders/posters",
+ "logo": "gta6-making/brand/ved-labs-logo-square.png",
  "stills": {
-  "map": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/gta6-posters/review/p/t2.00.jpg",
-  "coins": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/gta6-posters/review/p/t7.00.jpg",
-  "mocap": "C:/Users/varun/AppData/Local/Temp/animated-video-skill/gta6-posters/review/p/t12.00.jpg"
+  "map": "gta6-posters/review/p/t2.00.jpg",
+  "coins": "gta6-posters/review/p/t7.00.jpg",
+  "mocap": "gta6-posters/review/p/t12.00.jpg"
  },
  "items": [
   {

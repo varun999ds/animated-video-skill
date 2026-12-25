@@ -13,14 +13,14 @@ Last verified: 2026-11-17 on the owner's Windows 11 PC. Keep this file current: 
 - Installed with winget (user scope): Node 24, ffmpeg 9, Python 3.12. `bash scripts/setup.sh` printed "All set":
   venv `~/.animated-video-skill/venv`, Kokoro voice, Whisper small.en.
 - A shell opened before the install lacks them on PATH: **`source scripts/winpath.sh`** first (make_video.sh does it itself).
-- Windows needs Git Bash for the `.sh` scripts. `~` = `C:\Users\varun`. Projects: `$PROJECTS/<name>/`.
+- Windows needs Git Bash for the `.sh` scripts. `~` = `%USERPROFILE%`. Projects: `$PROJECTS/<name>/`.
 - No GPU flags needed: Chrome renders 1080×1920 frames fine (≈0.2 s/frame; a 40 s video ≈ 4 min).
 - Antivirus blocks PowerShell HttpListener scripts ("malicious content"): don't retry that. Use `scripts/preview_server.pl` (perl).
 - `ps`/`kill` in Git Bash see only Cygwin pids; `taskkill //F //IM node.exe` stops a stuck render.
 
 ## Fast path to a new video in an existing style (≈ 6 tool calls)
 ```bash
-SKILL=/c/Varun/Claude/Animated\ Video\ Skill/AnimatedVideoSkill        # or ~/.claude/skills/animated-video-skill
+SKILL=~/.claude/skills/animated-video-skill        # or your clone of the source repo
 bash "$SKILL/scripts/new_video.sh" VarunStyle1 my-topic                 # name is case/dash-insensitive
 # edit $PROJECTS/my-topic/script.json  (+ src/shots.js, copy the closest example from styles/varun-style-1/examples/)
 bash "$SKILL/scripts/make_video.sh" $PROJECTS/my-topic --sheet-only   # voice → words → check → cues → mix → contact sheet
@@ -41,7 +41,7 @@ bash "$SKILL/scripts/make_video.sh" $PROJECTS/my-topic     # full render → ren
 
 **Craft and QA:** read `references/DIRECTING.md` before the plan. `make_video.sh` masters to -14 LUFS (`scripts/master.sh`) and writes `renders/QA.txt` (`scripts/qa.py`). 99 more looks: `references/LIBRARY_STYLES.md` (`library/`, finished with `scripts/finish.sh`).
 
-**Delivery:** Final files go to `C:\Varun\Claude\Animated Video Skill\output\<date>-<video-name>` (`<date>` = DDMonYYYY, e.g. `29Nov2026`, of the first export, saved in the project's `.created` file so later exports reuse the folder) with only two subfolders, `video` and `thumbnails` (`scripts/export.sh <project>`, run automatically by `make_video.sh`). **After replacing thumbnails or making posters, run `export.sh` again.** If you render by hand without `make_video.sh`, run it too. Report these delivery paths to the user. Working files stay in `$PROJECTS/<video-name>/`. **Where working files go (owner rule):** `$PROJECTS` = `%LOCALAPPDATA%\Temp\animated-video-skill` (in Git Bash: `source "$SKILL/scripts/projects.sh"` sets it). NEVER save, change or delete anything in `C:\Users\varun\animated-video-skill` (`~/animated-video-skill`): reading old projects there is fine; to re-edit one, copy it to `$PROJECTS/<name>` and work on the copy (the scripts refuse the old folder). Temp can be cleaned by Windows, so export every finished video and say that working files are temporary.
+**Delivery:** Final files go to `output/<date>-<video-name>` beside the skill's source repo (`<date>` = DDMonYYYY, e.g. `29Nov2026`, of the first export, saved in the project's `.created` file so later exports reuse the folder) with only two subfolders, `video` and `thumbnails` (`scripts/export.sh <project>`, run automatically by `make_video.sh`). **After replacing thumbnails or making posters, run `export.sh` again.** If you render by hand without `make_video.sh`, run it too. Report these delivery paths to the user. Working files stay in `$PROJECTS/<video-name>/`. **Where working files go (owner rule):** `$PROJECTS` = `%LOCALAPPDATA%\Temp\animated-video-skill` (in Git Bash: `source "$SKILL/scripts/projects.sh"` sets it). NEVER save, change or delete anything in `~/animated-video-skill`: reading old projects there is fine; to re-edit one, copy it to `$PROJECTS/<name>` and work on the copy (the scripts refuse the old folder). Temp can be cleaned by Windows, so export every finished video and say that working files are temporary.
 
 Single frames at full size: `node tools/capture.mjs frames review/f "5.5,13.8"` (after `source scripts/winpath.sh`).
 

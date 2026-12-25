@@ -22,6 +22,5 @@ line, placed with `cut(i)` and `Wd('word', line)`), `src/core/` (engine and kit)
 | `~/.animated-video-skill/venv` | Python venv, voice and Whisper models |
 | `..\output\`, `..\brand\` | exported videos (override with `ANIMATED_VIDEO_OUTPUT`), brand kit and channel art |
 
-The output path `C:/Varun/Claude/Animated Video Skill/output` is hardcoded in `scripts/export.sh` and written in
-`SKILL.md`, `references/CONTEXT.md`, `UNIVERSAL_STANDARDS.md` and `create-video-style.SKILL.md`: moving the output
-means updating all of them, then running `install_skill.sh`.
+The output folder is `output/` beside the repo: `install_skill.sh` records it in the installed copy (`.output-dir`)
+and `scripts/export.sh` reads it (override with `ANIMATED_VIDEO_OUTPUT`).

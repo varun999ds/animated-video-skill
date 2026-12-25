@@ -15,7 +15,7 @@
 //   glitch { head, big, lines } · ruler { marks, big, sub } · notify { app, title, text, big, sub }
 //   masthead { mast, strap, big, sub, stamp } · postcard { stamp, big1, big2, sub }
 import os from 'node:os'; import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import { pathToFileURL } from 'node:url';
-const spec = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')); const OUT = spec.out, TD = path.join(OUT, '_poster_html');
+const spec = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')); const OUT = path.resolve(spec.out), TD = path.join(OUT, '_poster_html');
 const OLD = path.join(os.homedir(), 'animated-video-skill').toLowerCase() + path.sep;   // owner rule: never save or delete there
 if ((path.resolve(OUT) + path.sep).toLowerCase().startsWith(OLD)) { console.error('REFUSED: ' + OUT + ' is inside ' + OLD + ' (copy the project to the temp projects folder, scripts/projects.sh)'); process.exit(2); }
 fs.mkdirSync(TD, { recursive: true });
