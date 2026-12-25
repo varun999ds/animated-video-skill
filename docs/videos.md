@@ -8,7 +8,7 @@
   Ved + radio-Dad story format (Jupiter script dropped: gives away the answer, needs acting, repeats itself).
   Test: 12 Shorts in 3-4 weeks, judged at day 14. Keep: 2+ pass 10K and median stayed-to-watch 70%+. Kill: median under 1.5K,
   none over 10K, stayed-to-watch under 60%. Episode one: steel ball vs frozen soup vs runny soup down a ramp (plan awaiting
-  "Build it?"). Ved's model: `..\brand\character\` (`ved.js` + `head.js`; `bash render.sh` redraws the sheet). Voices chosen 2026-12-25: Qwen3-TTS narrator-1 and ved-1: `..\brand\voice\qwen\make_voice.sh`, program in `C:\Users\varun\qwentts.cpp` (`bash build.sh`, no CMake), models in `C:\Users\varun\qwentts-models`; about 4x slower than real time. VoiceDesign invents a new voice for new text, so new lines need voice locking (Base model, not downloaded).
+  "Build it?"). Ved's model: `..\brand\character\` (`ved.js` + `head.js`; `bash render.sh` redraws the sheet). Voices chosen 2026-12-25: Qwen3-TTS narrator-1 and ved-1: `..\brand\voice\qwen\make_voice.sh`, program in a local `qwentts.cpp` folder (`bash build.sh`, no CMake), models in a local `qwentts-models` folder; about 4x slower than real time. VoiceDesign invents a new voice for new text, so new lines need voice locking (Base model, not downloaded).
 
 ## Videos made (exported to `..\output\`)
 A log only: all exports were removed on 2026-12-25 (sent to the Recycle Bin).
